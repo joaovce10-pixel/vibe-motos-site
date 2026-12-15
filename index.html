@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe Motos Maracanaú | Compra, venda e troca de motos</title>
+<meta name="claude:search" content="Site de uma loja de motos usadas: carrossel no topo com as motos disponíveis, fundo que muda para a cor de cada moto, cards com fotos, vantagens, passo a passo de compra, clientes e contato com WhatsApp. Visual vermelho e cinza com tema de Natal. Parecido com uma vitrine ou catálogo de concessionária.">
+<meta name="description" content="Vibe Motos em Maracanaú/CE: motos revisadas, documentação em dia e 3 meses de garantia. Aceitamos sua moto na troca. Pix, cartão em até 18x e financiamento em até 48x.">
+<meta name="theme-color" content="#5d636c">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+  :root{
+    --red:#d7140a; --red-dark:#a30f06; --red-soft:#fde8e6;
+    --bg:#efeeec; --bg2:#e4e3e0; --card:#ffffff; --ink:#1b1b1f; --muted:#5c5c66;
+    --line:#d6d4d0; --green:#25d366; --xmas-green:#1f7a3f; --gold:#e8b931;
+    --radius:18px; --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{font-family:"Barlow",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px;line-height:1}
+  .accent{color:var(--red)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:transform .2s var(--ease),background .2s,box-shadow .2s;white-space:nowrap}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-wa{background:var(--green);color:#fff;box-shadow:0 6px 18px rgba(37,211,102,.3)}
+  .btn-wa:hover{background:#1fb859}
+  .btn-red{background:var(--red);color:#fff;box-shadow:0 8px 22px rgba(215,20,10,.3)}
+  .btn-red:hover{background:var(--red-dark)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .btn svg{width:18px;height:18px;flex:none}
+
+  /* ===== Barra de progresso da rolagem ===== */
+  .progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:85}
+
+  /* ===== Header ===== */
+  header{position:fixed;top:0;left:0;right:0;z-index:80;height:72px;transition:background .35s,box-shadow .35s,color .35s;color:#fff}
+  header.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+  .nav{position:relative;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+  .menu-btn{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .2s}
+  .menu-btn:hover{transform:scale(1.06)}
+  .menu-btn svg{width:15px;height:12px}
+  .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .brand img{width:40px;height:40px;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  .brand span{font-family:"Barlow Condensed";font-style:italic;font-weight:900;font-size:27px;letter-spacing:.5px}
+  .brand b{color:#fff;transition:color .35s}
+  header.scrolled .brand b{color:var(--red)}
+  .nav-wa{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .2s,background .3s,color .3s}
+  .nav-wa:hover{transform:translateY(-2px)}
+  .nav-wa svg{width:18px;height:18px;fill:var(--green)}
+  header.scrolled .nav-wa{background:var(--green);color:#fff}
+  header.scrolled .nav-wa svg{fill:#fff}
+
+  /* Menu em tela cheia */
+  .menu{position:fixed;inset:0;z-index:90;background:linear-gradient(160deg,#1f1f24,#3a0a06 60%,var(--red));color:#fff;display:flex;flex-direction:column;justify-content:center;padding:90px 8vw 40px;clip-path:circle(0 at 46px 36px);transition:clip-path .8s var(--ease),visibility 0s linear .8s;visibility:hidden}
+  .menu.open{clip-path:circle(150% at 46px 36px);visibility:visible;transition:clip-path .8s var(--ease),visibility 0s}
+  .menu a.ml{font-family:"Barlow Condensed";font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(40px,7.5vw,88px);line-height:1.02;display:block;overflow:hidden}
+  .menu a.ml span{display:inline-block;transform:translateY(105%);transition:transform .7s var(--ease),color .2s}
+  .menu.open a.ml span{transform:none}
+  .menu a.ml:hover span{color:#ff6b5f}
+  .menu .close{position:absolute;top:14px;left:24px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);font-size:26px;display:grid;place-items:center}
+  .menu .info{margin-top:40px;color:#f3c4c0;font-size:15px;display:flex;gap:24px;flex-wrap:wrap}
+
+  /* ===== HERO: carrossel com a cor da moto ===== */
+  .hero{position:relative;width:100%;height:100vh;height:100svh;min-height:540px;overflow:hidden;isolation:isolate;background:#5d636c;color:#fff}
+  .h-dots{position:absolute;left:0;right:0;top:0;z-index:0;pointer-events:none;
+    background-image:radial-gradient(circle,rgba(255,255,255,.29) 0 1.15px,transparent 1.75px);
+    -webkit-mask-image:linear-gradient(#000 25%,transparent);mask-image:linear-gradient(#000 25%,transparent)}
+  .h-word{position:absolute;z-index:1;pointer-events:none;user-select:none}
+  .h-word svg{display:block;width:100%;height:100%;overflow:visible}
+  .h-word text{font-family:"Barlow Condensed",Impact,sans-serif;font-style:italic;font-weight:900;fill:#fff}
+  .h-stage{position:absolute;inset:0;z-index:2;pointer-events:none}
+  .hc{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform,filter}
+  .hc .ph{position:absolute;inset:0;border-radius:26px;overflow:hidden;border:5px solid rgba(255,255,255,.92);box-shadow:0 30px 60px rgba(0,0,0,.35);background:#222}
+  .hc img{width:100%;height:100%;object-fit:cover}
+  .hc .sh{position:absolute;left:6%;right:6%;bottom:-26px;height:40px;background:radial-gradient(ellipse at center,rgba(10,7,10,.45),transparent 70%);z-index:-1}
+  .h-drag{position:absolute;inset:0;z-index:3;touch-action:pan-y;cursor:grab;user-select:none}
+  .h-drag.grabbing{cursor:grabbing}
+  .h-arrow{position:absolute;z-index:5;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 8px 22px rgba(0,0,0,.22)}
+  .h-arrow::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+  .h-arrow svg{width:40%;height:40%;fill:none;stroke:currentColor;stroke-width:1.9}
+  .h-arrow:focus-visible{outline-color:#fff}
+  .lights{position:absolute;left:0;right:0;top:70px;height:24px;z-index:4;pointer-events:none}
+  .lights::before{content:"";position:absolute;left:0;right:0;top:-14px;height:20px;border-bottom:2px solid rgba(0,0,0,.35);border-radius:0 0 50% 50%/0 0 100% 100%}
+  .lights ul{list-style:none;display:flex;justify-content:space-around;position:absolute;left:0;right:0;top:2px}
+  .lights li{width:9px;height:14px;border-radius:50%;background:var(--red);animation:blink 1.6s infinite ease-in-out}
+  .lights li:nth-child(3n+2){background:var(--gold);animation-delay:.4s}
+  .lights li:nth-child(3n){background:#2fbf5f;animation-delay:.8s}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+  /* Painel de especificações */
+  .h-panel{position:absolute;z-index:4;left:50%;bottom:24px;transform:translateX(-50%);width:min(100% - 40px,1240px);background:rgba(246,246,246,.94);backdrop-filter:blur(8px);color:var(--ink);border-radius:20px;padding:16px 26px 16px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+  .hp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .hp-head h2{font-size:26px;font-weight:800;font-style:italic;transition:opacity .25s}
+  .hp-head h2 small{font-family:"Barlow";font-style:normal;font-weight:600;font-size:13px;color:var(--muted);text-transform:none;letter-spacing:0;margin-left:8px}
+  .hp-btns{display:flex;gap:8px}
+  .hp-btns .btn{padding:9px 16px;font-size:13.5px}
+  .hp-list{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:14px}
+  .hp-list li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:2px 10px 2px 22px;position:relative}
+  .hp-list li+li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(29,34,43,.11)}
+  .hp-list li:first-child{padding-left:2px}
+  .hp-list svg{width:20px;height:20px;fill:none;stroke:var(--red);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .hp-list dt{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .hp-list dd{font-weight:700;font-size:15px;margin-top:2px;white-space:nowrap;transition:opacity .25s}
+  .h-panel.swap h2,.h-panel.swap dd{opacity:0}
+
+  .js .hero.pending .h-word,.js .hero.pending .h-stage,.js .hero.pending .h-arrow,.js .hero.pending .h-panel{opacity:0}
+
+  @media (max-width:1100px){ .hp-list{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px} .hp-list li:nth-child(4)::before{display:none} .hp-list li:nth-child(4){padding-left:2px} }
+  @media (max-width:640px){
+    .nav{padding:0 14px}
+    .brand span{font-size:22px}
+    .brand img{width:34px;height:34px}
+    .nav-wa span{display:none}
+    .nav-wa{padding:11px}
+    .h-panel{bottom:max(10px,env(safe-area-inset-bottom));width:calc(100% - 20px);padding:12px 14px;border-radius:16px}
+    .hp-head h2{font-size:21px}
+    .hp-head h2 small{display:none}
+    .hp-btns .btn{padding:8px 12px;font-size:12.5px}
+    .hp-list{margin-top:10px;row-gap:10px}
+    .hp-list li{gap:7px;padding:1px 4px 1px 9px}
+    .hp-list svg{width:16px;height:16px}
+    .hp-list dt{font-size:11px}
+    .hp-list dd{font-size:13px}
+  }
+
+  /* ===== Faixas (marquee) ===== */
+  .bands{position:relative;padding:34px 0;overflow:clip}
+  .band{display:flex;white-space:nowrap;font-family:"Barlow Condensed";font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(22px,3vw,34px);padding:12px 0}
+  .band .track{display:flex;flex:none;animation:marq 38s linear infinite}
+  .band span{padding:0 18px}
+  .band-red{background:var(--red);color:#fff;transform:rotate(-2deg) scale(1.04);position:relative;z-index:2;box-shadow:0 14px 30px rgba(215,20,10,.25)}
+  .band-dark{background:#232328;color:#e4e3e0;transform:rotate(1.6deg) scale(1.04);margin-top:-14px}
+  .band-dark .track{animation-direction:reverse;animation-duration:46s}
+  .band i{font-style:normal;color:var(--gold);padding:0 4px}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  section{padding:100px 0;position:relative}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:44px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(40px,5.4vw,64px);font-weight:900;font-style:italic;color:#232328}
+  .sec-head p{color:var(--muted);max-width:460px}
+  .eyebrow{display:block;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+
+  /* Palavras entrando uma a uma (títulos) */
+  .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .06em 0;margin-bottom:-.06em}
+  .split .w>span{display:inline-block;transform:translateY(110%);transition:transform .9s var(--ease)}
+  .split.in .w>span{transform:none}
+
+  /* ===== Intro: texto que se preenche + palavras que alternam + odômetro ===== */
+  .intro{padding-top:70px}
+  .fill-text{font-size:clamp(28px,3.9vw,52px);font-weight:600;line-height:1.18;letter-spacing:-.5px;max-width:1050px}
+  .fill-text .fw{opacity:.14;transition:opacity .15s linear}
+  .fill-text .fw.hl{color:var(--red)}
+  .rotator{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:44px;font-family:"Barlow Condensed";font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(30px,4.4vw,56px);line-height:1}
+  .rot-win{height:1.1em;overflow:hidden;display:inline-block;background:var(--red);color:#fff;padding:0 .3em;border-radius:12px}
+  .rot-list{display:flex;flex-direction:column;transition:transform .7s var(--ease)}
+  .rot-list span{height:1.1em;line-height:1.1em;display:block}
+  .intro-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:70px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .odo{display:flex;align-items:flex-start;font-family:"Barlow Condensed";font-weight:900;font-style:italic;font-size:64px;line-height:1;height:1em;overflow:hidden;color:var(--red)}
+  .odo .reel{display:flex;flex-direction:column;transition:transform 1.6s var(--ease)}
+  .odo .reel span{height:1em;line-height:1}
+  .odo .suf{font-size:.5em;margin-left:4px;margin-top:.95em;line-height:1}
+  .stat p{color:var(--muted);font-weight:600;margin-top:8px}
+
+  /* ===== Motos ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px}
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 30px rgba(0,0,0,.08);animation:bob 5s ease-in-out infinite}
+  .card:nth-child(3n+2){animation-delay:-1.7s}
+  .card:nth-child(3n){animation-delay:-3.4s}
+  @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+  .card:hover{box-shadow:0 30px 60px rgba(0,0,0,.18);animation-play-state:paused}
+  .card.flash{outline:3px solid var(--red);outline-offset:4px}
+  .glow{--mx:50%;--my:50%}
+  .glow::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s;border-radius:inherit;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.28),transparent 45%)}
+  .glow:hover::after,.glow.auto::after{opacity:1}
+  .gallery{position:relative;aspect-ratio:4/4.3;background:#ddd;overflow:hidden;cursor:zoom-in}
+  .gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+  .gallery img.on{opacity:1}
+  .g-btn{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);font-size:22px;display:grid;place-items:center;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+  .g-btn.prev{left:10px}.g-btn.next{right:10px}
+  .dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:4}
+  .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6)}
+  .dots i.on{background:#fff;width:20px;border-radius:4px}
+  .status{position:absolute;top:12px;left:12px;z-index:4;background:var(--red);color:#fff;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+  .card-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:14px;flex:1;position:relative;z-index:4}
+  .card h3{font-size:30px;font-weight:800;font-style:italic}
+  .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .meta span{font-size:13px;font-weight:600;color:#3a3a42;background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:6px}
+  .feat{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px;color:#3a3a42}
+  .feat li::before{content:"✓";color:var(--red);font-weight:800;margin-right:6px}
+  .price{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+  .price strong{font-family:"Barlow Condensed";font-size:32px;font-weight:800;color:var(--red)}
+  .price small{color:var(--muted);font-size:13px}
+  .card .btn{width:100%}
+  .catalog-cta{margin-top:34px;text-align:center}
+
+  /* ===== Vantagens: cartões que empilham ===== */
+  .stack-sec{background:linear-gradient(var(--bg),var(--bg2) 12%,var(--bg2) 88%,var(--bg))}
+  .stack{display:flex;flex-direction:column;gap:28px;padding-bottom:40px}
+  .stack-card{position:sticky;top:calc(96px + var(--i) * 16px);height:min(440px,68vh);display:grid;grid-template-columns:1.1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.08);transform-origin:50% 0;will-change:transform}
+  .stack-card .txt{padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;z-index:4}
+  .stack-card .num{font-family:"Barlow Condensed";font-weight:900;font-style:italic;font-size:22px;color:var(--red)}
+  .stack-card h3{font-size:clamp(34px,4vw,54px);font-weight:900;font-style:italic}
+  .stack-card p{color:var(--muted);font-size:17px;max-width:440px}
+  .stack-card .ic{font-size:34px}
+  .stack-card figure{position:relative;overflow:hidden}
+  .stack-card figure img{width:100%;height:100%;object-fit:cover}
+  .stack-card.hl{background:linear-gradient(135deg,var(--red),#7d0b04);color:#fff;border-color:transparent}
+  .stack-card.hl p{color:#fde2df}
+  .stack-card.hl .num{color:#fff3c4}
+
+  /* ===== Como comprar: linha do tempo ===== */
+  .tl{position:relative;max-width:820px;margin:0 auto;padding-left:64px}
+  .tl-line{position:absolute;left:23px;top:8px;bottom:8px;width:3px;background:var(--line);border-radius:3px}
+  .tl-fill{position:absolute;inset:0;background:var(--red);transform-origin:0 0;transform:scaleY(0);border-radius:3px}
+  .tl-step{position:relative;padding:4px 0 46px}
+  .tl-step:last-child{padding-bottom:0}
+  .tl-dot{position:absolute;left:-64px;top:0;width:48px;height:48px;border-radius:50%;background:#fff;border:3px solid var(--line);display:grid;place-items:center;font-size:20px;transition:all .4s var(--ease)}
+  .tl-step.on .tl-dot{border-color:var(--red);background:var(--red);transform:scale(1.08);box-shadow:0 0 0 8px rgba(215,20,10,.12)}
+  .tl-step h3{font-size:clamp(26px,3vw,36px);font-weight:900;font-style:italic;opacity:.35;transition:opacity .4s}
+  .tl-step p{color:var(--muted);margin-top:6px;opacity:.35;transition:opacity .4s;max-width:560px}
+  .tl-step.on h3,.tl-step.on p{opacity:1}
+
+  /* ===== Clientes: galeria horizontal ===== */
+  .hs{padding:0;position:relative}
+  .hs-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .hs-track{display:flex;gap:22px;padding:0 6vw;will-change:transform;align-items:center}
+  .hs-intro{flex:none;width:min(420px,80vw);padding-right:20px}
+  .hs-intro h2{font-size:clamp(44px,6vw,76px);font-weight:900;font-style:italic}
+  .hs-intro p{color:var(--muted);margin-top:16px}
+  .hs-item{flex:none;width:min(300px,64vw);aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.14);cursor:zoom-in;background:#000}
+  .hs-item:nth-child(even){transform:translateY(34px)}
+  .hs-item img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s var(--ease)}
+  .hs-item:hover img{transform:scale(1.05)}
+  .hs-bar{position:absolute;left:6vw;right:6vw;bottom:34px;height:3px;background:var(--line);border-radius:3px}
+  .hs-bar i{position:absolute;inset:0;background:var(--red);transform-origin:0 0;transform:scaleX(0);border-radius:3px}
+
+  /* ===== Avaliações ===== */
+  .reviews{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:44px;display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.06);overflow:hidden}
+  .reviews>*{position:relative;z-index:4}
+  .g-logo{width:84px;height:84px;border-radius:20px;background:var(--bg);display:grid;place-items:center}
+  .g-logo svg{width:48px;height:48px}
+  .reviews h3{font-size:38px;font-weight:900;font-style:italic}
+  .reviews p{color:var(--muted);margin-top:8px;max-width:520px}
+  .reviews .actions{display:flex;flex-direction:column;gap:10px}
+
+  /* ===== Vídeos ===== */
+  .videos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .vbox{position:relative;border-radius:16px;overflow:hidden;background:#000;border:4px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+  .vbox video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;cursor:pointer}
+  .vbox.sound{border-color:var(--red);box-shadow:0 10px 30px rgba(215,20,10,.35)}
+  .v-btn{position:absolute;bottom:12px;right:12px;z-index:2;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.65);color:#fff;font:700 13px "Barlow",sans-serif;padding:9px 13px;border-radius:999px;backdrop-filter:blur(4px);transition:background .2s,transform .15s}
+  .v-btn:hover{transform:scale(1.05)}
+  .vbox.sound .v-btn{background:var(--red)}
+  .v-play{position:absolute;inset:0;display:none;place-items:center;font-size:54px;color:#fff;background:rgba(0,0,0,.3);pointer-events:none}
+  .vbox.paused .v-play{display:grid}
+
+  /* ===== Contato ===== */
+  .contact-sec{background:linear-gradient(var(--bg),var(--bg2) 15%)}
+  .contact{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:stretch}
+  .contact-box{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px;display:flex;flex-direction:column;gap:22px;overflow:hidden}
+  .contact-box>*{position:relative;z-index:4}
+  .ci{display:flex;gap:14px;align-items:flex-start}
+  .ci .ic{width:44px;height:44px;flex:none;border-radius:10px;background:var(--red-soft);display:grid;place-items:center;font-size:20px}
+  .ci small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+  .ci strong{font-size:17px;font-weight:600}
+  .ci a{color:var(--red)}
+  .hours{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
+  .hours td{padding:5px 0;border-bottom:1px dashed var(--line)}
+  .hours td:last-child{text-align:right;font-weight:600}
+  .hours tr:last-child td{border-bottom:0;color:var(--muted)}
+  .hours tr.today td{color:var(--red);font-weight:700}
+  .open-badge{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11px;letter-spacing:.5px;vertical-align:1px}
+  .open-badge.on{background:#dcfce7;color:#15803d}
+  .open-badge.off{background:var(--red-soft);color:var(--red)}
+  .map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:420px;background:#ddd}
+  .map iframe{width:100%;height:100%;min-height:420px;border:0}
+  .map-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#fff;padding:30px;background:linear-gradient(rgba(20,20,24,.55),rgba(120,10,5,.75)),url(img/titan-160-3.jpg) center/cover}
+  .map-card .pin{font-size:46px}
+  .map-card strong{font-family:"Barlow Condensed";font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(32px,4vw,46px);line-height:1}
+  .map-card small{font-size:15px;color:#fde2df}
+  .map-card .btn{margin-top:8px}
+
+  /* ===== CTA de Natal ===== */
+  .cta-sec{background:var(--bg2);padding-top:20px}
+  .cta{background:linear-gradient(120deg,var(--red),#8a0c05);color:#fff;border-radius:28px;padding:60px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;position:relative;overflow:hidden}
+  .cta::after{content:"❄";position:absolute;right:30px;top:-30px;font-size:220px;color:rgba(255,255,255,.08);line-height:1}
+  .cta h2{font-size:clamp(34px,4.6vw,58px);font-weight:900;font-style:italic;position:relative;z-index:1}
+  .cta p{color:#fde2df;margin-top:8px;position:relative;z-index:1;max-width:520px}
+  .cta .btn{position:relative;z-index:1;background:#fff;color:var(--red);font-size:17px;padding:16px 28px}
+
+  footer{background:#232328;color:#b4b4bb;padding:36px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  footer a:hover{color:#fff}
+  footer .xmas{color:#fff;font-weight:600}
+
+  /* WhatsApp flutuante */
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45);animation:pulse 2.4s infinite;transition:opacity .4s,transform .4s}
+  .wa-float.hide{opacity:0;transform:scale(.6);pointer-events:none}
+  .wa-float svg{width:33px;height:33px;fill:#fff}
+  .natal .wa-float::before{content:"🎅";position:absolute;top:-16px;right:-6px;font-size:24px;transform:rotate(15deg)}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:40}
+
+  /* Lightbox */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(10,10,12,.92);display:none;align-items:center;justify-content:center;padding:20px}
+  .lb.open{display:flex}
+  .lb img{max-height:90vh;max-width:92vw;border-radius:10px}
+  .lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;width:48px;height:48px;border-radius:50%;font-size:24px}
+  .lb .x{top:18px;right:18px}.lb .l{left:18px;top:50%}.lb .r{right:18px;top:50%}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .card.reveal{transition:transform .25s ease-out,box-shadow .25s,opacity .9s var(--ease)}
+
+  @media (max-width:960px){
+    .stats{grid-template-columns:1fr 1fr}
+    .clients,.videos{grid-template-columns:repeat(2,1fr)}
+    .contact{grid-template-columns:1fr}
+    .reviews{grid-template-columns:1fr;text-align:center;justify-items:center;padding:34px 24px}
+    .stack-card{grid-template-columns:1fr;grid-template-rows:1fr 200px;height:min(560px,76vh)}
+    .stack-card figure{order:2}
+  }
+  @media (max-width:560px){
+    section{padding:70px 0}
+    .grid{grid-template-columns:1fr}
+    .cta{padding:38px 26px}
+    .odo{font-size:50px}
+    .stack-card{grid-template-rows:auto 150px;height:min(470px,calc(100svh - 120px - var(--i) * 8px));top:calc(80px + var(--i) * 8px)}
+    .stack-card .txt{gap:8px;padding:22px}
+    .stack-card h3{font-size:32px}
+    .stack-card p{font-size:15px}
+    .tl{padding-left:56px}
+    .tl-dot{left:-56px;width:42px;height:42px;font-size:17px}
+    .tl-line{left:20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #snow,.lights li{display:none}
+    .reveal{opacity:1;transform:none}
+    .card,.band .track{animation:none}
+    .split .w>span{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header id="header">
+  <div class="nav">
+    <button class="menu-btn" id="menu-open" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 1.2h12M0 5h12M0 8.8h12"/></svg>
+    </button>
+    <a href="#" class="brand" aria-label="Vibe Motos, início"><img src="img/logo.jpg" alt=""><span><b>VIBE</b> MOTOS</span></a>
+    <a class="nav-wa" data-msg="geral" href="#">
+      <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.4 3.6z"/></svg>
+      <span>Chamar no Whats</span>
+    </a>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Menu principal">
+  <button class="close" id="menu-close" aria-label="Fechar menu">×</button>
+  <a class="ml" href="#motos"><span>Motos</span></a>
+  <a class="ml" href="#vantagens"><span>Vantagens</span></a>
+  <a class="ml" href="#como-comprar"><span>Como comprar</span></a>
+  <a class="ml" href="#clientes"><span>Clientes</span></a>
+  <a class="ml" href="#avaliacoes"><span>Avaliações</span></a>
+  <a class="ml" href="#contato"><span>Contato</span></a>
+  <div class="info"><span>📲 (85) 9 8435-9230</span><span>📍 Av. Contorno Norte, 1041 • Maracanaú</span><span>📸 @vibemotosce</span></div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<main>
+<section class="hero pending" id="hero" aria-roledescription="carrossel" aria-label="Motos disponíveis na Vibe Motos" style="padding:0">
+  <div class="h-dots" id="h-dots" aria-hidden="true"></div>
+  <h1 class="h-word" id="h-word"><span class="sr">Vibe Motos</span>
+    <svg viewBox="0 0 1357 190" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="190" font-size="272" textLength="1357" lengthAdjust="spacingAndGlyphs">VIBE MOTOS</text></svg>
+  </h1>
+  <div class="h-stage" id="h-stage" aria-hidden="true"></div>
+  <div class="h-drag" id="h-drag" aria-hidden="true"></div>
+  <div class="lights" aria-hidden="true"><ul id="bulbs"></ul></div>
+  <button class="h-arrow" id="h-prev" aria-label="Moto anterior"><svg viewBox="0 0 16 16"><path d="M15 8H1.6M7 2.4 1.4 8 7 13.6"/></svg></button>
+  <button class="h-arrow" id="h-next" aria-label="Próxima moto"><svg viewBox="0 0 16 16"><path d="M1 8h13.4M9 2.4 14.6 8 9 13.6"/></svg></button>
+  <div class="h-panel" id="h-panel">
+    <div class="hp-head">
+      <h2 id="hp-title">Titan 160</h2>
+      <div class="hp-btns">
+        <a class="btn btn-ghost" id="hp-fotos" href="#motos">Ver fotos</a>
+        <a class="btn btn-wa" id="hp-wa" href="#" target="_blank" rel="noopener">Tenho interesse</a>
+      </div>
+    </div>
+    <ul class="hp-list">
+      <li><svg viewBox="0 0 22 22"><rect x="3" y="5" width="16" height="15" rx="2"/><path d="M3 9.5h16M8 3v4M14 3v4"/></svg><dl><dt>Ano</dt><dd id="hp-ano">—</dd></dl></li>
+      <li><svg viewBox="0 0 22 22"><path d="M11 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><dl><dt>Cor</dt><dd id="hp-cor">—</dd></dl></li>
+      <li><svg viewBox="0 0 22 22"><path d="M3 11V4a1 1 0 0 1 1-1h7l8 8-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><dl><dt>Preço</dt><dd id="hp-preco">—</dd></dl></li>
+      <li><svg viewBox="0 0 22 22"><path d="M11 2l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V5z"/><path d="M8 11l2 2 4-4"/></svg><dl><dt>Garantia</dt><dd>3 meses</dd></dl></li>
+      <li><svg viewBox="0 0 22 22"><rect x="2" y="5" width="18" height="13" rx="2"/><path d="M2 9.5h18M6 14h4"/></svg><dl><dt>Cartão</dt><dd>até 18x</dd></dl></li>
+      <li><svg viewBox="0 0 22 22"><path d="M2 9l9-6 9 6M4 9v8M9 9v8M13 9v8M18 9v8M2 19h18"/></svg><dl><dt>Financiamento</dt><dd>até 48x</dd></dl></li>
+    </ul>
+  </div>
+  <p class="sr" id="h-status" aria-live="polite"></p>
+</section>
+
+<!-- Faixas -->
+<div class="bands" aria-hidden="true">
+  <div class="band band-red"><div class="track" id="band1"></div></div>
+  <div class="band band-dark"><div class="track" id="band2"></div></div>
+</div>
+
+<!-- Intro -->
+<section class="intro">
+  <div class="wrap">
+    <span class="eyebrow">Vibe Motos • Maracanaú/CE</span>
+    <p class="fill-text" id="fill-text">Na Vibe Motos você compra com *confiança.* Motos *revisadas,* documentação em dia, prontas para transferir e com *3 meses de garantia* pela loja. Sua próxima moto está aqui.</p>
+    <div class="rotator">
+      <span>Aqui você</span>
+      <span class="rot-win"><span class="rot-list" id="rot-list"><span>compra</span><span>vende</span><span>troca</span><span>financia</span><span>compra</span></span></span>
+      <span>sua moto.</span>
+    </div>
+    <div class="intro-ctas">
+      <a href="#motos" class="btn btn-red">Ver motos disponíveis</a>
+      <a class="btn btn-ghost" data-msg="troca" href="#">🔄 Avaliar minha moto na troca</a>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><div class="odo" data-n="3"></div><p>meses de garantia pela loja</p></div>
+      <div class="stat reveal"><div class="odo" data-n="18" data-suf="x"></div><p>no cartão de crédito</p></div>
+      <div class="stat reveal"><div class="odo" data-n="48" data-suf="x"></div><p>no financiamento</p></div>
+      <div class="stat reveal"><div class="odo" id="odo-motos"></div><p>motos esperando por você</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Motos -->
+<section id="motos" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Estoque</span><h2 class="split">Motos <span class="accent">disponíveis</span></h2></div>
+      <p class="reveal">Todas revisadas, com documentação em dia e 3 meses de garantia pela loja. Clique na foto para ampliar.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="catalog-cta reveal">
+      <a class="btn btn-ghost" id="catalogo" href="#" target="_blank" rel="noopener">📒 Ver catálogo completo no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- Vantagens: cartões que empilham -->
+<section id="vantagens" class="stack-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Por que a Vibe</span><h2 class="split">Compre com <span class="accent">confiança</span></h2></div>
+    </div>
+    <div class="stack" id="stack">
+      <article class="stack-card hl glow" style="--i:0"><div class="txt"><span class="num">01</span><span class="ic">🛡️</span><h3>3 meses de garantia</h3><p>Garantia pela própria loja em todas as motos. Comprou aqui, tem a gente do seu lado.</p></div><figure><img src="img/cliente-1.jpg" alt="Cliente da Vibe Motos" loading="lazy"></figure></article>
+      <article class="stack-card glow" style="--i:1"><div class="txt"><span class="num">02</span><span class="ic">📄</span><h3>Documentação em dia</h3><p>Motos prontas para transferir, sem dor de cabeça com papelada.</p></div><figure><img src="img/titan-160-2.jpg" alt="Titan 160 na loja" loading="lazy"></figure></article>
+      <article class="stack-card glow" style="--i:2"><div class="txt"><span class="num">03</span><span class="ic">🔧</span><h3>Moto revisada</h3><p>Cada moto passa por revisão antes de ir para o estoque.</p></div><figure><img src="img/xre-190-2.jpg" alt="XRE 190 revisada" loading="lazy"></figure></article>
+      <article class="stack-card glow" style="--i:3"><div class="txt"><span class="num">04</span><span class="ic">🔄</span><h3>Aceitamos sua moto</h3><p>Traga sua moto usada e use como entrada na próxima.</p></div><figure><img src="img/cliente-3.jpg" alt="Cliente com moto" loading="lazy"></figure></article>
+      <article class="stack-card glow" style="--i:4"><div class="txt"><span class="num">05</span><span class="ic">💳</span><h3>Facilidade no pagamento</h3><p>À vista, Pix, cartão em até 18x ou financiamento em até 48x.</p></div><figure><img src="img/start-160-2.jpg" alt="Start 160" loading="lazy"></figure></article>
+      <article class="stack-card glow" style="--i:5"><div class="txt"><span class="num">06</span><span class="ic">🎁</span><h3>Indicou, ganhou!</h3><p>Indique um amigo que comprar com a gente e ganhe. Pergunte no WhatsApp.</p></div><figure><img src="img/cliente-5.jpg" alt="Cliente satisfeito" loading="lazy"></figure></article>
+    </div>
+  </div>
+</section>
+
+<!-- Como comprar: linha do tempo -->
+<section id="como-comprar" style="padding-top:30px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Passo a passo</span><h2 class="split">Como <span class="accent">comprar</span></h2></div>
+      <p class="reveal">Simples, rápido e sem burocracia. Em poucos passos você sai de moto nova.</p>
+    </div>
+    <div class="tl" id="tl">
+      <div class="tl-line"><div class="tl-fill" id="tl-fill"></div></div>
+      <div class="tl-step"><div class="tl-dot">🏍️</div><h3>Escolha sua moto</h3><p>Veja as motos disponíveis aqui no site ou no nosso catálogo do WhatsApp.</p></div>
+      <div class="tl-step"><div class="tl-dot">📲</div><h3>Chame no WhatsApp</h3><p>Tire suas dúvidas, peça mais fotos e vídeos da moto que você gostou.</p></div>
+      <div class="tl-step"><div class="tl-dot">🔄</div><h3>Avalie sua troca</h3><p>Tem moto? Mande as fotos e a gente avalia para usar como entrada.</p></div>
+      <div class="tl-step"><div class="tl-dot">💳</div><h3>Simule o pagamento</h3><p>Pix, cartão em até 18x ou financiamento em até 48x. *Sujeito à aprovação de crédito.</p></div>
+      <div class="tl-step"><div class="tl-dot">🎉</div><h3>Saia de moto nova</h3><p>Documentação em dia, moto revisada e 3 meses de garantia. É só acelerar!</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Clientes: galeria horizontal -->
+<section id="clientes" class="hs">
+  <div class="hs-pin">
+    <div class="hs-track" id="hs-track">
+      <div class="hs-intro"><span class="eyebrow">Clientes Vibe</span><h2 class="split">+1 sonho <span class="accent">realizado</span></h2><p>Cada entrega é uma conquista. Role para ver alguns dos clientes que saíram de moto nova.</p></div>
+    </div>
+    <div class="hs-bar"><i id="hs-bar"></i></div>
+  </div>
+</section>
+
+<!-- Avaliações -->
+<section id="avaliacoes">
+  <div class="wrap">
+    <div class="reviews glow reveal">
+      <div class="g-logo">
+        <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+      </div>
+      <div>
+        <span class="eyebrow">Avaliações no Google</span>
+        <h3>Comprou na <span class="accent">Vibe Motos?</span></h3>
+        <p>Conta pra gente como foi! Sua avaliação no Google leva menos de 1 minuto e ajuda muito outros motociclistas a comprarem com confiança. 🙏</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-red js-review-write" href="#" target="_blank" rel="noopener">⭐ Deixar minha avaliação</a>
+        <a class="btn btn-ghost js-review-read" href="#" target="_blank" rel="noopener">Ver avaliações</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section id="contato" class="contact-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Visite a loja</span><h2 class="split">Fale com a <span class="accent">gente</span></h2></div>
+    </div>
+    <div class="contact">
+      <div class="contact-box glow reveal">
+        <div class="ci"><div class="ic">📍</div><div><small>Endereço</small><strong>Av. Contorno Norte, 1041<br>Timbó • Maracanaú/CE • 61900-320</strong></div></div>
+        <div class="ci"><div class="ic">🕗</div><div style="flex:1"><small>Horário de atendimento <span class="open-badge" id="open-badge"></span></small>
+          <table class="hours" id="hours">
+            <tr data-d="1,2,3,4,5"><td>Segunda a sexta</td><td>08:00 – 18:00</td></tr>
+            <tr data-d="6"><td>Sábado</td><td>08:00 – 14:00</td></tr>
+            <tr data-d="0"><td>Domingo</td><td>Fechado</td></tr>
+          </table></div></div>
+        <div class="ci"><div class="ic">📲</div><div><small>WhatsApp</small><strong>(85) 9 8435-9230</strong></div></div>
+        <div class="ci"><div class="ic">📸</div><div><small>Instagram</small><strong><a href="https://www.instagram.com/vibemotosce/" target="_blank" rel="noopener">@vibemotosce</a></strong></div></div>
+        <div class="ci"><div class="ic">⭐</div><div><small>Avaliações</small><strong><a class="js-review-write" href="#" target="_blank" rel="noopener">Avalie a loja no Google</a></strong></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+          <a class="btn btn-wa" data-msg="geral" href="#">Chamar no WhatsApp</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Vibe+Motos,+Av.+Contorno+Norte,+1041,+Timb%C3%B3,+Maracana%C3%BA+-+CE,+61900-320" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+      </div>
+      <a class="map map-card reveal" href="https://www.google.com/maps/search/?api=1&query=Vibe+Motos,+Av.+Contorno+Norte,+1041,+Timb%C3%B3,+Maracana%C3%BA+-+CE,+61900-320" target="_blank" rel="noopener">
+        <span class="pin">📍</span><strong>Ver no Google Maps</strong><small>Av. Contorno Norte, 1041 • Timbó • Maracanaú/CE</small><span class="btn btn-red">Abrir rota</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-sec">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div><h2 id="cta-title">🎄 Bora fechar o ano de moto nova?</h2><p id="cta-text">Chama no WhatsApp, faça sua simulação e garanta sua moto ainda neste Natal.</p></div>
+      <a class="btn" data-msg="simulacao" href="#">📲 Fazer simulação</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Vibe Motos Maracanaú. *Consulte condições, taxas e aprovação de crédito.</span>
+    <span class="xmas" id="foot-xmas">🎅 Boas festas e um 2027 sobre duas rodas!</span>
+    <span><a href="https://www.instagram.com/vibemotosce/" target="_blank" rel="noopener">Instagram</a> · <a data-msg="geral" href="#">WhatsApp</a> · <a class="js-review-write" href="#" target="_blank" rel="noopener">Avalie no Google</a></span>
+  </div>
+</footer>
+
+<a class="wa-float hide" id="wa-float" data-msg="geral" href="#" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.4 3.6z"/></svg>
+</a>
+
+<div class="lb" id="lb">
+  <button class="x" aria-label="Fechar">×</button>
+  <button class="l" aria-label="Anterior">‹</button>
+  <img alt="">
+  <button class="r" aria-label="Próxima">›</button>
+</div>
+
+<script>
+/* ======================= EDITE AQUI =======================
+   ESTOQUE: para adicionar uma moto, copie um bloco { ... }, troque os dados e coloque as fotos na pasta img/.
+     - bg: cor do fundo do topo quando essa moto está no centro.
+     - foco: ajuste vertical da foto no topo ("50% 60%" = mais para baixo, "50% 40%" = mais para cima).
+   Para tirar uma moto vendida: apague o bloco. price: deixe "" para mostrar "Consulte".
+   NATAL: troque para false em janeiro para tirar neve, luzes e textos de Natal.                         */
+const NATAL = true;
+const WHATSAPP = "5585984359230";
+const CATALOGO = "https://wa.me/c/558584359230";
+const GOOGLE_AVALIAR = "https://www.google.com/search?q=vibe+motos+avalia%C3%A7%C3%A3o#lrd=0x7c75375e38c921d:0x86b25e188c4e40a2,3,,,,";
+const GOOGLE_VER     = "https://www.google.com/search?q=vibe+motos+avalia%C3%A7%C3%A3o#lrd=0x7c75375e38c921d:0x86b25e188c4e40a2,1,,,,";
+
+const MENSAGENS = {
+  geral:
+`Olá, Vibe Motos! 👋🏍️
+Vim pelo site e gostaria de mais informações sobre as motos disponíveis.`,
+  troca:
+`Olá, Vibe Motos! 👋🔄
+Vim pelo site e quero avaliar minha moto na troca.
+
+🏍️ Modelo:
+📅 Ano:
+📍 Km aproximado:
+
+Posso mandar as fotos por aqui?`,
+  simulacao:
+`Olá, Vibe Motos! 👋💳
+Vim pelo site e quero fazer uma simulação.
+
+🏍️ Moto de interesse:
+💰 Valor de entrada (se tiver):
+💳 Prefiro: ( ) Financiamento 48x  ( ) Cartão 18x  ( ) Pix
+
+Aguardo o retorno!`,
+  moto: (titulo, cor, preco) =>
+`Olá, Vibe Motos! 👋🏍️
+Vi no site a *${titulo} ${cor}*${preco ? ` por *${preco}*` : ""} e tenho interesse!
+
+✅ Ela ainda está disponível?
+💳 Quais as condições no cartão e no financiamento?
+🔄 Vocês aceitam minha moto na troca?
+
+Obrigado!`,
+};
+
+const MOTOS = [
+  { nome:"Titan 160", ano:"2026", cor:"Cinza", marca:"Honda", status:"Disponível", price:"", bg:"#5d636c", foco:"50% 60%",
+    fotos:["titan-160-1.jpg","titan-160-2.jpg","titan-160-3.jpg"],
+    itens:["Documentação em dia","Pronta p/ transferir","Moto revisada","3 meses de garantia"] },
+  { nome:"XRE 190", ano:"2021", cor:"Preta", marca:"Honda", status:"Disponível", price:"", bg:"#2c3139", foco:"50% 58%",
+    fotos:["xre-190-1.jpg","xre-190-2.jpg","xre-190-3.jpg"],
+    itens:["Documentação em dia","Pronta p/ transferir","Moto revisada","3 meses de garantia"] },
+  { nome:"CB Twister 250", ano:"2021", cor:"Vermelha", marca:"Honda", status:"Disponível", price:"", bg:"#b3140b", foco:"50% 58%",
+    fotos:["twister-vermelha-1.jpg","twister-vermelha-2.jpg","twister-vermelha-3.jpg"],
+    itens:["Documentação em dia","Pronta p/ transferir","Moto revisada","3 meses de garantia"] },
+  { nome:"CB Twister 250", ano:"", cor:"Azul", marca:"Honda", status:"Disponível", price:"R$ 22.990", bg:"#1d3d8f", foco:"50% 50%",
+    fotos:["twister-azul-1.jpg"],
+    itens:["IPVA 2026 pago","Chave reserva","Placa Mercosul","Painel digital","Partida elétrica","Freio a disco"] },
+  { nome:"Start 160", ano:"2024", cor:"Preta", marca:"Honda", status:"Disponível", price:"", bg:"#4a2a27", foco:"50% 58%",
+    fotos:["start-160-1.jpg","start-160-2.jpg","start-160-3.jpg"],
+    itens:["Documentação em dia","Pronta p/ transferir","Moto revisada","3 meses de garantia"] },
+];
+const CLIENTES = ["cliente-1.jpg","cliente-2.jpg","cliente-3.jpg","cliente-4.jpg","cliente-5.jpg","cliente-6.jpg","cliente-7.jpg","cliente-8.jpg"];
+/* ========================================================== */
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const mod = (i, n) => ((i % n) + n) % n;
+const reduceMQ = matchMedia("(prefers-reduced-motion: reduce)");
+let reduce = reduceMQ.matches;
+const wa = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+const tituloDe = m => `${m.nome}${m.ano ? " " + m.ano : ""}`;
+
+if (NATAL) document.body.classList.add("natal");
+else { $("#cta-title").textContent = "Bora sair de moto nova?"; $("#cta-text").textContent = "Chama no WhatsApp e faça sua simulação agora mesmo."; $("#foot-xmas").remove(); }
+
+$$("[data-msg]").forEach(a => { a.href = wa(MENSAGENS[a.dataset.msg]); a.target = "_blank"; a.rel = "noopener"; });
+$("#catalogo").href = CATALOGO;
+$$(".js-review-write").forEach(a => a.href = GOOGLE_AVALIAR);
+$$(".js-review-read").forEach(a => a.href = GOOGLE_VER);
+$("#yr").textContent = new Date().getFullYear();
+
+/* ---------- Menu em tela cheia ---------- */
+(function(){
+  const menu = $("#menu"), open = $("#menu-open");
+  const set = on => { menu.classList.toggle("open", on); open.setAttribute("aria-expanded", on);
+    $$(".menu a.ml span").forEach((s, i) => s.style.transitionDelay = on ? (0.15 + i * 0.06) + "s" : "0s"); };
+  open.onclick = () => set(true);
+  $("#menu-close").onclick = () => set(false);
+  $$(".menu a").forEach(a => a.addEventListener("click", () => set(false)));
+  addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+})();
+
+/* ---------- Lightbox ---------- */
+const lb = $("#lb"), lbImg = lb.querySelector("img");
+let lbList = [], lbIdx = 0;
+const lbShow = () => lbImg.src = "img/" + lbList[lbIdx];
+function openLb(list, i){ lbList = list; lbIdx = i; lbShow(); lb.classList.add("open"); }
+lb.querySelector(".x").onclick = () => lb.classList.remove("open");
+lb.querySelector(".l").onclick = e => { e.stopPropagation(); lbIdx = mod(lbIdx - 1, lbList.length); lbShow(); };
+lb.querySelector(".r").onclick = e => { e.stopPropagation(); lbIdx = mod(lbIdx + 1, lbList.length); lbShow(); };
+lb.onclick = e => { if (e.target === lb) lb.classList.remove("open"); };
+addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") lb.classList.remove("open");
+  if (e.key === "ArrowLeft") lb.querySelector(".l").click();
+  if (e.key === "ArrowRight") lb.querySelector(".r").click();
+});
+
+/* ===================================================================
+   HERO — carrossel: palavra gigante atrás, moto no centro nítida,
+   laterais menores/desfocadas, fundo na cor da moto. Um único valor
+   "pos" controla tudo (posição, tamanho, desfoque e cor).
+   =================================================================== */
+const Hero = (function(){
+  const hero = $("#hero"), stage = $("#h-stage"), drag = $("#h-drag"), word = $("#h-word"), dotsEl = $("#h-dots");
+  const prevB = $("#h-prev"), nextB = $("#h-next"), panel = $("#h-panel"), status = $("#h-status");
+  const N = MOTOS.length, SIDE = 0.6, DUR = 1400, REST = 2000;
+  const PALE = [239, 238, 236];   /* = cor de fundo do site, para emendar sem corte */
+  let W = 0, H = 0, L = {}, pos = 0, anim = null, queued = 0, timer = null, running = false;
+  let held = false, dragging = false, dragOn = false, sx = 0, sy = 0, startPos = 0, resumeTo = null, trail = [], pid = null;
+  let visible = true, focusPause = false, shown = -1, userChanged = false;
+  const pool = new Map();
+
+  /* curva cubic-bezier(0.51, 0, 0, 0.98) e sua inversa */
+  const E = (function(p1x, p1y, p2x, p2y){
+    const cx = 3*p1x, bx = 3*(p2x-p1x)-cx, ax = 1-cx-bx, cy = 3*p1y, by = 3*(p2y-p1y)-cy, ay = 1-cy-by;
+    const X = t => ((ax*t+bx)*t+cx)*t, Y = t => ((ay*t+by)*t+cy)*t;
+    const solve = (f, v) => { let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { const m = (lo+hi)/2; if (f(m) < v) lo = m; else hi = m; } return (lo+hi)/2; };
+    return { ease: x => Y(solve(X, x)), inv: y => X(solve(Y, y)) };
+  })(0.51, 0, 0, 0.98);
+
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const COLORS = MOTOS.map(m => hex(m.bg));
+
+  function layout(){
+    W = hero.clientWidth; H = hero.clientHeight;
+    const panelTop = panel.offsetTop, navB = 76;
+    const tall = W / H < 1.2;
+    if (!tall) {
+      const band = panelTop - 18 - navB;
+      const u = Math.min(W / 1440, band / 545);
+      const ox = W / 2 - 720 * u, top0 = navB + (band - 520 * u) / 2;
+      const Y = y => top0 + (y - 130) * u;
+      L = { u, wordX: ox + 22.5*u, wordW: 1357*u, wordTop: Y(130), cap: 190*u, cardW: 600*u, cardH: 400*u,
+            cx: ox + 710*u, cy: Y(450), step: 700*u, rise: 70*u, blur: 5*u, d: Math.max(40, 50*u) };
+      L.ax1 = ox + 229*u; L.ax2 = ox + 1191*u; L.ay = L.cy;
+    } else {
+      const d = H >= 720 ? 46 : 40, band = panelTop - 12 - navB;
+      const wordW0 = W - 44, cap0 = 190 * wordW0 / 1357;
+      const cardW0 = Math.min(W * .86, 600), cardH0 = cardW0 / 1.3, overlap = .4 * cap0, gap = 16 + d;
+      const need = cap0 - overlap + cardH0, k = Math.min(1, (band - gap - 10) / need);
+      const top = navB + (band - need * k - gap) / 2;
+      L = { wordW: wordW0*k, cap: cap0*k, wordX: (W - wordW0*k) / 2, wordTop: top, cardW: cardW0*k, cardH: cardH0*k, cx: W / 2, rise: 22*k, blur: 3, d };
+      L.cy = top + (cap0 - overlap) * k + L.cardH / 2;
+      L.step = W / 2 - W * .03 + L.cardW * SIDE / 2;
+      L.ax1 = W / 2 - .85 * d; L.ax2 = W / 2 + .85 * d; L.ay = L.cy + L.cardH / 2 + 14 + d / 2;
+    }
+    L.ground = L.cy + L.cardH / 2;
+    Object.assign(word.style, { left: L.wordX + "px", top: L.wordTop + "px", width: L.wordW + "px", height: L.cap + "px" });
+    [[prevB, L.ax1], [nextB, L.ax2]].forEach(([b, x]) => Object.assign(b.style, { left: x + "px", top: L.ay + "px", width: L.d + "px", height: L.d + "px" }));
+    const s = L.cardW / 600, tw = Math.max(22, 44 * s), th = Math.max(20, 40 * s);
+    Object.assign(dotsEl.style, { height: (L.wordTop + L.cap * .75) + "px", backgroundSize: `${tw}px ${th}px`,
+      backgroundPosition: `${mod(W / 2 - tw / 2, tw)}px ${30 * s - th / 2}px` });
+    pool.forEach(el => { el.style.width = L.cardW + "px"; el.style.height = L.cardH + "px"; });
+    render();
+  }
+
+  function makeCard(slide){
+    const m = MOTOS[slide], el = document.createElement("div");
+    el.className = "hc";
+    el.innerHTML = `<span class="sh"></span><div class="ph"><img src="img/${m.fotos[0]}" alt="" draggable="false" style="object-position:${m.foco || "50% 58%"}"></div>`;
+    el.style.width = L.cardW + "px"; el.style.height = L.cardH + "px";
+    return el;
+  }
+
+  function paintBg(){
+    const f = Math.floor(pos), fr = pos - f, a = COLORS[mod(f, N)], b = COLORS[mod(f + 1, N)];
+    const c = a.map((v, k) => v + (b[k] - v) * fr);
+    const rows = [0, 70, 120, 200, 248, 300, 380, 450, 530, 610, 700, 810];
+    const amt  = [-.34, -.26, -.2, -.08, 0, .08, .21, .36, .53, .66, .8, 1];
+    const A = [[0, 0], [159, L.wordTop], [628, L.ground], [810, H]];
+    const toPx = r => { for (let i = 1; i < A.length; i++) if (r <= A[i][0]) { const [r0, p0] = A[i-1], [r1, p1] = A[i]; return clamp(p0 + (p1 - p0) * (r - r0) / (r1 - r0), 0, H); } return H; };
+    const col = t => (t < 0 ? c.map(v => v * (1 + t)) : c.map((v, k) => v + (PALE[k] - v) * t)).map(Math.round);
+    hero.style.background = `linear-gradient(180deg,${rows.map((r, i) => `rgb(${col(amt[i]).join(",")}) ${toPx(r).toFixed(1)}px`).join(",")})`;
+  }
+
+  function render(){
+    const base = Math.round(pos), reach = Math.ceil((W / 2 + .4 * L.cardW) / L.step) + 1, keep = new Set();
+    for (let i = base - reach; i <= base + reach; i++) {
+      const o = i - pos, t = Math.min(1, Math.abs(o)), s = 1 + (SIDE - 1) * t, x = L.cx + o * L.step, w = L.cardW * s;
+      if (x + w / 2 < -20 || x - w / 2 > W + 20) continue;
+      keep.add(i);
+      let el = pool.get(i);
+      if (!el) { el = makeCard(mod(i, N)); pool.set(i, el); stage.appendChild(el); }
+      el.style.transform = `translate3d(${(x - L.cardW / 2).toFixed(2)}px,${(L.cy - L.cardH / 2 - t * L.rise).toFixed(2)}px,0) scale(${s.toFixed(4)})`;
+      el.style.filter = t > .02 && !reduce ? `blur(${(L.blur * t).toFixed(2)}px)` : "none";
+      el.style.zIndex = String(100 - Math.round(Math.abs(o) * 10));
+    }
+    pool.forEach((el, i) => { if (!keep.has(i)) { el.remove(); pool.delete(i); } });
+    paintBg();
+    const cur = mod(Math.round(pos), N);
+    if (cur !== shown) updatePanel(cur);
+  }
+
+  function updatePanel(i){
+    const first = shown === -1; shown = i;
+    const m = MOTOS[i];
+    const fill = () => {
+      $("#hp-title").innerHTML = `${m.nome}<small>${m.marca} • ${m.status}</small>`;
+      $("#hp-ano").textContent = m.ano || "Consulte";
+      $("#hp-cor").textContent = m.cor;
+      $("#hp-preco").textContent = m.price || "Consulte";
+      $("#hp-wa").href = wa(MENSAGENS.moto(tituloDe(m), m.cor, m.price));
+      $("#hp-fotos").dataset.i = i;
+      document.querySelector('meta[name="theme-color"]').content = m.bg;
+    };
+    if (first || reduce) return fill();
+    panel.classList.add("swap");
+    setTimeout(() => { fill(); panel.classList.remove("swap"); }, 220);
+  }
+
+  function frame(now){
+    if (anim) {
+      const x = clamp((now - anim.start) / DUR, 0, 1);
+      pos = anim.from + (anim.to - anim.from) * E.ease(x);
+      if (x >= 1) { pos = anim.to; anim = null; render(); settle(); }
+      else render();
+    }
+    if (anim) requestAnimationFrame(frame); else running = false;
+  }
+  const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+  const moveTo = (to, start = performance.now(), from = pos) => { anim = { from, to, start }; kick(); };
+
+  function settle(){
+    if (userChanged) { status.textContent = `${tituloDe(MOTOS[mod(Math.round(pos), N)])} ${MOTOS[mod(Math.round(pos), N)].cor}`; userChanged = false; }
+    if (queued) { const d = queued; queued = 0; moveTo(Math.round(pos) + d); }
+    else schedule();
+  }
+  const paused = () => reduce || held || dragging || document.hidden || !visible || focusPause;
+  function schedule(){ clearTimeout(timer); timer = null; if (anim || paused()) return; timer = setTimeout(() => step(1, false), REST); }
+
+  function step(d, user = true){
+    if (dragging) return;
+    if (user) { userChanged = true; clearTimeout(timer); }
+    if (anim) { queued = d; return; }
+    if (reduce) { pos = Math.round(pos) + d; render(); settle(); return; }
+    moveTo(Math.round(pos) + d);
+  }
+
+  /* arrastar / deslizar */
+  drag.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (held) return;
+    held = true; dragOn = false; pid = e.pointerId; clearTimeout(timer);
+    resumeTo = anim ? anim.to : null; anim = null; queued = 0;
+    sx = e.clientX; sy = e.clientY; startPos = pos; trail = [{ x: e.clientX, t: performance.now() }];
+    try { drag.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  drag.addEventListener("pointermove", e => {
+    if (!held || e.pointerId !== pid) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!dragOn) {
+      if (Math.abs(dx) > 5 && Math.abs(dx) > Math.abs(dy)) { dragOn = true; dragging = true; drag.classList.add("grabbing"); }
+      else return;
+    }
+    pos = startPos - dx / L.step;
+    const now = performance.now(); trail.push({ x: e.clientX, t: now });
+    while (trail.length > 2 && now - trail[0].t > 90) trail.shift();
+    render();
+  });
+  function release(e, cancel){
+    if (!held || (e && e.pointerId !== pid)) return;
+    held = false; drag.classList.remove("grabbing");
+    if (!dragOn) {
+      if (resumeTo !== null) moveTo(resumeTo);
+      else if (pos !== Math.round(pos)) moveTo(Math.round(pos));
+      else schedule();
+      return;
+    }
+    dragging = false; dragOn = false; userChanged = true;
+    const now = performance.now(), a = trail[0], b = trail[trail.length - 1];
+    const v = (now - b.t < 90 && b.t > a.t) ? (b.x - a.x) / (b.t - a.t) : 0;
+    let target = Math.round(pos);
+    if (!cancel && Math.abs(v) > .45) target = v < 0 ? Math.ceil(pos) : Math.floor(pos);
+    if (target === pos) { render(); settle(); return; }
+    if (reduce) { pos = target; render(); settle(); return; }
+    const rem = Math.min(1, Math.abs(target - pos)), dir = Math.sign(target - pos);
+    moveTo(target, now - E.inv(1 - rem) * DUR, target - dir);
+  }
+  drag.addEventListener("pointerup", e => release(e, false));
+  drag.addEventListener("pointercancel", e => release(e, true));
+  drag.addEventListener("lostpointercapture", e => release(e, false));
+
+  prevB.addEventListener("click", () => step(-1));
+  nextB.addEventListener("click", () => step(1));
+  $("#hp-fotos").addEventListener("click", e => {
+    e.preventDefault();
+    const card = document.getElementById("moto-" + e.currentTarget.dataset.i);
+    if (!card) return;
+    card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1800);
+  });
+
+  hero.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) { focusPause = true; clearTimeout(timer); } });
+  hero.addEventListener("focusout", () => setTimeout(() => { focusPause = hero.contains(document.activeElement) && document.activeElement.matches(":focus-visible"); if (!focusPause && !anim) schedule(); }, 0));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else if (!anim) schedule(); });
+  reduceMQ.addEventListener?.("change", e => { reduce = e.matches; render(); if (!anim) schedule(); });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (!visible) clearTimeout(timer); else if (!anim) schedule(); }, { threshold: .25 }).observe(hero);
+  new ResizeObserver(layout).observe(hero);
+
+  /* entrada da página */
+  function revealHero(){
+    if (!hero.classList.contains("pending")) return;
+    hero.classList.remove("pending");
+    if (!reduce && hero.animate) {
+      [[word, 0], [stage, 60], [prevB, 150], [nextB, 150], [panel, 150]].forEach(([el, delay]) =>
+        el.animate([{ opacity: 0, translate: "0 16px" }, { opacity: 1, translate: "0 0" }], { duration: 850, delay, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
+    }
+    setTimeout(schedule, 1000);
+  }
+  layout();
+  const first = new Image();
+  first.onload = first.onerror = () => requestAnimationFrame(revealHero);
+  first.src = "img/" + MOTOS[0].fotos[0];
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(layout);
+  setTimeout(revealHero, 6000);
+
+  return { get height(){ return H; } };
+})();
+
+/* ---------- Faixas (marquee contínuo) ---------- */
+(function(){
+  const a = (NATAL ? ["🎄 Natal Vibe Motos"] : []).concat(["Compro", "Vendo", "Troco", "Cartão em até 18x", "Financiamento em até 48x", "3 meses de garantia"]);
+  const b = ["Documentação em dia", "Moto revisada", "Pronta para transferir", "Aceitamos sua moto na troca", "Maracanaú • CE"];
+  const html = list => { const one = list.map(t => `<span>${t}</span><i>✦</i>`).join(""); return `<div style="display:flex">${one}${one}</div>`; };
+  $("#band1").innerHTML = html(a) + html(a);
+  $("#band2").innerHTML = html(b) + html(b);
+})();
+
+/* ---------- Títulos: palavras entrando uma a uma ---------- */
+$$(".split").forEach(h => {
+  let i = 0;
+  const wrapWords = (text, cls) => text.split(/(\s+)/).map(p => /^\s+$/.test(p) || !p ? p :
+    `<span class="w"><span class="${cls}" style="transition-delay:${(i++) * 70}ms">${p}</span></span>`).join("");
+  h.innerHTML = [...h.childNodes].map(n => n.nodeType === 3 ? wrapWords(n.textContent, "") : wrapWords(n.textContent, n.className)).join("");
+});
+
+/* ---------- Texto que se preenche ao rolar ---------- */
+const fillEl = $("#fill-text");
+(function(){
+  const parts = fillEl.textContent.trim().split(/\s+/);
+  let hl = false;
+  fillEl.innerHTML = parts.map(w => {
+    const start = w.startsWith("*"), end = w.endsWith("*") || w.endsWith("*.") || w.endsWith("*,");
+    if (start) hl = true;
+    const clean = w.replace(/\*/g, ""), cls = hl ? "fw hl" : "fw";
+    if (end) hl = false;
+    return `<span class="${cls}">${clean}</span>`;
+  }).join(" ");
+})();
+const fillWords = [...fillEl.querySelectorAll(".fw")];
+
+/* ---------- Palavras que alternam ---------- */
+(function(){
+  const list = $("#rot-list"), n = list.children.length - 1; let i = 0;
+  if (reduce) return;
+  setInterval(() => {
+    i++; list.style.transition = ""; list.style.transform = `translateY(${-i * 1.1}em)`;
+    if (i === n) setTimeout(() => { list.style.transition = "none"; list.style.transform = "translateY(0)"; i = 0; }, 750);
+  }, 2000);
+})();
+
+/* ---------- Odômetro ---------- */
+$("#odo-motos").dataset.n = MOTOS.filter(m => m.status === "Disponível").length;
+$$(".odo").forEach(o => {
+  const digits = String(o.dataset.n).split("");
+  o.innerHTML = digits.map(() => `<span class="reel">${"0123456789".split("").map(d => `<span>${d}</span>`).join("")}</span>`).join("") + (o.dataset.suf ? `<span class="suf">${o.dataset.suf}</span>` : "");
+  o.setAttribute("aria-label", o.dataset.n + (o.dataset.suf || ""));
+  o._go = () => o.querySelectorAll(".reel").forEach((r, k) => { r.style.transitionDelay = (k * 150) + "ms"; r.style.transform = `translateY(${-digits[k]}em)`; });
+});
+
+/* ---------- Cards das motos (flutuando + inclinação 3D + luz no mouse) ---------- */
+const canHover = matchMedia("(hover:hover)").matches;
+const grid = $("#grid");
+MOTOS.forEach((m, mi) => {
+  const titulo = tituloDe(m);
+  const card = document.createElement("article");
+  card.className = "card glow reveal";
+  card.id = "moto-" + mi;
+  card.innerHTML = `
+    <div class="gallery">
+      <span class="status" style="${m.status !== "Disponível" ? "background:#71717a" : ""}">${m.status}</span>
+      ${m.fotos.map((f, i) => `<img src="img/${f}" alt="${m.marca} ${titulo} ${m.cor}" loading="lazy" class="${i ? "" : "on"}">`).join("")}
+      ${m.fotos.length > 1 ? `<button class="g-btn prev" aria-label="Foto anterior">‹</button><button class="g-btn next" aria-label="Próxima foto">›</button>
+      <div class="dots">${m.fotos.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
+    </div>
+    <div class="card-body">
+      <h3>${titulo}</h3>
+      <div class="meta"><span>${m.marca}</span>${m.ano ? `<span>${m.ano}</span>` : ""}<span>${m.cor}</span></div>
+      <ul class="feat">${m.itens.map(t => `<li>${t}</li>`).join("")}</ul>
+      <div class="price">${m.price ? `<strong>${m.price}</strong><small>à vista ou Pix</small>` : `<strong>Consulte</strong><small>18x no cartão • 48x financ.</small>`}</div>
+      <a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(MENSAGENS.moto(titulo, m.cor, m.price))}">Tenho interesse</a>
+    </div>`;
+  const imgs = card.querySelectorAll(".gallery img"), dots = card.querySelectorAll(".dots i");
+  let idx = 0;
+  const go = n => { imgs[idx].classList.remove("on"); dots[idx]?.classList.remove("on"); idx = mod(n, imgs.length); imgs[idx].classList.add("on"); dots[idx]?.classList.add("on"); };
+  card.querySelector(".prev")?.addEventListener("click", e => { e.stopPropagation(); go(idx - 1); });
+  card.querySelector(".next")?.addEventListener("click", e => { e.stopPropagation(); go(idx + 1); });
+  card.querySelector(".gallery").addEventListener("click", () => openLb(m.fotos, idx));
+  if (!reduce && canHover) {
+    card.addEventListener("mousemove", e => {
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = `perspective(900px) rotateY(${x * 14}deg) rotateX(${-y * 10}deg) scale(1.03)`;
+    });
+    card.addEventListener("mouseleave", () => card.style.transform = "");
+  }
+  grid.appendChild(card);
+});
+
+/* luz que segue o mouse */
+if (canHover) addEventListener("pointermove", e => {
+  const el = e.target.closest && e.target.closest(".glow"); if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--mx", (e.clientX - r.left) + "px"); el.style.setProperty("--my", (e.clientY - r.top) + "px");
+}, { passive: true });
+
+/* ---------- Clientes (galeria horizontal) ---------- */
+const hsTrack = $("#hs-track"), hsSec = $("#clientes");
+CLIENTES.forEach((f, i) => {
+  const fig = document.createElement("figure");
+  fig.className = "hs-item";
+  fig.innerHTML = `<img src="img/${f}" alt="Cliente Vibe Motos recebendo a moto" loading="lazy">`;
+  fig.onclick = () => openLb(CLIENTES, i);
+  hsTrack.appendChild(fig);
+});
+/* no celular a barra de endereço muda a altura da tela ao rolar: só recalcula quando a LARGURA muda, para não dar "pulo" */
+let hsW = 0;
+function sizeHs(){
+  if (!canHover && innerWidth === hsW && hsSec._dist !== undefined) return;
+  hsW = innerWidth;
+  const dist = Math.max(0, hsTrack.scrollWidth - innerWidth);
+  hsSec.style.height = `calc(100svh + ${dist}px)`; hsSec._dist = dist;
+}
+
+/* ---------- Vídeos: rodam sozinhos + botão de som ---------- */
+(function(){
+  const boxes = $$("#videos-grid .vbox");
+  const setSound = (box, on) => { const v = box.querySelector("video"); v.muted = !on; box.classList.toggle("sound", on); box.querySelector(".v-btn").innerHTML = on ? "🔊 Som ligado" : "🔇 Ativar som"; };
+  boxes.forEach(box => {
+    const v = box.querySelector("video");
+    box.insertAdjacentHTML("beforeend", `<button class="v-btn" type="button">🔇 Ativar som</button><span class="v-play">▶</span>`);
+    box.querySelector(".v-btn").addEventListener("click", e => {
+      e.stopPropagation(); const ligar = v.muted;
+      boxes.forEach(b => setSound(b, false));
+      if (ligar) { setSound(box, true); v.play(); box.classList.remove("paused"); }
+    });
+    v.addEventListener("click", () => { if (v.paused) { v.play(); box.classList.remove("paused"); } else { v.pause(); box.classList.add("paused"); } });
+  });
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const box = e.target, v = box.querySelector("video");
+    if (e.isIntersecting) { if (!box.classList.contains("paused")) v.play().catch(() => {}); }
+    else { v.pause(); if (!v.muted) setSound(box, false); }
+  }), { threshold: .35 });
+  boxes.forEach(b => vio.observe(b));
+})();
+
+/* ---------- Horário: dia de hoje + Aberto/Fechado (Fortaleza) ---------- */
+(function(){
+  const HORARIO = { 0:null, 1:[8,18], 2:[8,18], 3:[8,18], 4:[8,18], 5:[8,18], 6:[8,14] };
+  const agora = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Fortaleza" }));
+  const dia = agora.getDay(), h = agora.getHours() + agora.getMinutes() / 60;
+  $$("#hours tr").forEach(tr => { if (tr.dataset.d.split(",").includes(String(dia))) tr.classList.add("today"); });
+  const hj = HORARIO[dia], aberto = hj && h >= hj[0] && h < hj[1], b = $("#open-badge");
+  b.textContent = aberto ? "● Aberto agora" : "● Fechado agora";
+  b.className = "open-badge " + (aberto ? "on" : "off");
+})();
+
+/* ---------- Aparecer ao rolar (reveal, títulos, odômetro) ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in");
+  e.target.querySelectorAll?.(".odo").forEach(o => o._go());
+  if (e.target.classList.contains("odo")) e.target._go();
+  io.unobserve(e.target);
+}), { threshold: .15 });
+$$(".reveal, .split, .odo").forEach(el => io.observe(el));
+
+/* ===================================================================
+   ROLAGEM: tudo que depende da posição da página num só laço
+   =================================================================== */
+const header = $("#header"), progress = $("#progress"), waFloat = $("#wa-float");
+const motoCards = [...grid.children];
+const stackCards = $$(".stack-card"), tl = $("#tl"), tlFill = $("#tl-fill"), tlSteps = $$(".tl-step"), hsBar = $("#hs-bar");
+let ticking = false;
+function onScroll(){
+  ticking = false;
+  const y = scrollY, vh = innerHeight, heroH = Hero.height || vh;
+  header.classList.toggle("scrolled", y > heroH - 90);
+  waFloat.classList.toggle("hide", y < heroH * .6);
+  progress.style.transform = `scaleX(${clamp(y / (document.documentElement.scrollHeight - vh), 0, 1)})`;
+
+  /* texto que se preenche */
+  const fr = fillEl.getBoundingClientRect();
+  const fp = clamp((vh * .85 - fr.top) / (fr.height + vh * .4), 0, 1), idx = fp * (fillWords.length + 3);
+  fillWords.forEach((w, i) => w.style.opacity = reduce ? 1 : clamp((idx - i) / 3, .14, 1).toFixed(3));
+
+  /* cartões que empilham */
+  stackCards.forEach((c, i) => {
+    const nx = stackCards[i + 1];
+    if (!nx || reduce) { c.style.transform = ""; c.style.filter = ""; return; }
+    const r = c.getBoundingClientRect(), rn = nx.getBoundingClientRect();
+    const p = clamp(1 - (rn.top - r.top) / r.height, 0, 1);
+    c.style.transform = `scale(${(1 - p * .06).toFixed(4)})`;
+    c.style.filter = p > 0 ? `brightness(${(1 - p * .28).toFixed(3)})` : "";
+  });
+
+  /* linha do tempo */
+  const tr = tl.getBoundingClientRect(), tp = clamp((vh * .6 - tr.top) / tr.height, 0, 1);
+  tlFill.style.transform = `scaleY(${tp})`;
+  tlSteps.forEach(s => s.classList.toggle("on", s.offsetTop + 10 <= tp * tl.offsetHeight || tp >= .999));
+
+  /* celular: cards inclinam em 3D e o brilho passeia conforme a rolagem (no computador isso segue o mouse) */
+  if (!canHover && !reduce) motoCards.forEach(c => {
+    const r = c.getBoundingClientRect();
+    if (r.bottom < -50 || r.top > vh + 50 || !c.classList.contains("in")) return;
+    const p = clamp((r.top + r.height / 2 - vh / 2) / (vh / 2), -1, 1);
+    c.style.transform = `perspective(900px) rotateX(${(p * 9).toFixed(2)}deg) rotateY(${(-p * 5).toFixed(2)}deg) scale(${(1 + (1 - Math.abs(p)) * .02).toFixed(4)})`;
+    c.style.setProperty("--mx", (r.width * (.5 - p * .45)) + "px");
+    c.style.setProperty("--my", (r.height * (.5 + p * .45)) + "px");
+    c.classList.toggle("auto", Math.abs(p) < .75);
+  });
+
+  /* galeria horizontal */
+  const hr = hsSec.getBoundingClientRect(), range = hsSec.offsetHeight - vh;
+  const hp = range > 0 ? clamp(-hr.top / range, 0, 1) : 0;
+  hsTrack.style.transform = `translate3d(${-hp * (hsSec._dist || 0)}px,0,0)`;
+  hsBar.style.transform = `scaleX(${hp})`;
+}
+const requestScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+addEventListener("scroll", requestScroll, { passive: true });
+addEventListener("resize", () => { sizeHs(); requestScroll(); });
+addEventListener("load", () => { sizeHs(); requestScroll(); });
+sizeHs(); onScroll();
+
+/* ---------- Rolagem com inércia (roda do mouse, só no computador) ---------- */
+(function(){
+  if (reduce || !matchMedia("(pointer:fine)").matches) return;
+  let target = scrollY, cur = scrollY, run = false;
+  const max = () => document.documentElement.scrollHeight - innerHeight;
+  function loop(){
+    cur += (target - cur) * .11;
+    if (Math.abs(target - cur) < .5) { cur = target; run = false; }
+    scrollTo({ top: cur, behavior: "instant" });
+    if (run) requestAnimationFrame(loop);
+  }
+  addEventListener("wheel", e => {
+    if (e.ctrlKey || e.defaultPrevented || lb.classList.contains("open") || $("#menu").classList.contains("open")) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    if (!run) { target = cur = scrollY; }
+    target = clamp(target + e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1), 0, max());
+    if (!run) { run = true; requestAnimationFrame(loop); }
+  }, { passive: false });
+  addEventListener("scroll", () => { if (!run) target = cur = scrollY; }, { passive: true });
+})();
+
+/* ---------- Natal: luzinhas + neve ---------- */
+if (NATAL && !reduce) {
+  const bulbs = $("#bulbs");
+  for (let i = 0, n = Math.min(40, Math.floor(innerWidth / 34)); i < n; i++) bulbs.appendChild(document.createElement("li"));
+  const c = $("#snow"), ctx = c.getContext("2d");
+  let W, H; const flakes = [];
+  const resize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+  resize(); addEventListener("resize", resize);
+  for (let i = 0, n = innerWidth < 600 ? 30 : 60; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.4 + 1, s: Math.random() * .6 + .3, d: Math.random() * 6 });
+  (function tick(){
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.shadowColor = "rgba(110,110,120,.55)"; ctx.shadowBlur = 3;
+    for (const f of flakes) {
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      f.y += f.s; f.x += Math.sin(f.d += .01) * .4;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+    }
+    requestAnimationFrame(tick);
+  })();
+} else { $(".lights").remove(); $("#snow").remove(); }
+</script>
+</body>
+</html>
