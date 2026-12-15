@@ -6,6 +6,11 @@
 <title>Vibe Motos Maracanaú | Compra, venda e troca de motos</title>
 <meta name="claude:search" content="Site de uma loja de motos usadas: carrossel no topo com as motos disponíveis, fundo que muda para a cor de cada moto, cards com fotos, vantagens, passo a passo de compra, clientes e contato com WhatsApp. Visual vermelho e cinza com tema de Natal. Parecido com uma vitrine ou catálogo de concessionária.">
 <meta name="description" content="Vibe Motos em Maracanaú/CE: motos revisadas, documentação em dia e 3 meses de garantia. Aceitamos sua moto na troca. Pix, cartão em até 18x e financiamento em até 48x.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vibe Motos Maracanaú | Compra, venda e troca de motos">
+<meta property="og:description" content="Motos revisadas, documentação em dia e 3 meses de garantia. Cartão em até 18x e financiamento em até 48x.">
+<meta property="og:image" content="https://joaovce10-pixel.github.io/vibe-motos-site/img/titan-160-1.jpg">
+<meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#5d636c">
 <link rel="icon" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,15 +49,15 @@
   .progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:85}
 
   /* ===== Header ===== */
-  header{position:fixed;top:0;left:0;right:0;z-index:80;height:72px;transition:background .35s,box-shadow .35s,color .35s;color:#fff}
+  header{position:fixed;top:0;left:0;right:0;z-index:80;height:84px;transition:background .35s,box-shadow .35s,color .35s;color:#fff}
   header.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
-  .nav{position:relative;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+  .nav{position:relative;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
   .menu-btn{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .2s}
   .menu-btn:hover{transform:scale(1.06)}
   .menu-btn svg{width:15px;height:12px}
   .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;white-space:nowrap}
-  .brand img{width:40px;height:40px;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-  .brand span{font-family:"Barlow Condensed";font-style:italic;font-weight:900;font-size:27px;letter-spacing:.5px}
+  .brand img{width:62px;height:62px;border-radius:50%;box-shadow:0 2px 12px rgba(0,0,0,.25);border:2px solid #fff}
+  .brand span{font-family:"Barlow Condensed";font-style:italic;font-weight:900;font-size:31px;letter-spacing:.5px}
   .brand b{color:#fff;transition:color .35s}
   header.scrolled .brand b{color:var(--red)}
   .nav-wa{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .2s,background .3s,color .3s}
@@ -60,6 +65,16 @@
   .nav-wa svg{width:18px;height:18px;fill:var(--green)}
   header.scrolled .nav-wa{background:var(--green);color:#fff}
   header.scrolled .nav-wa svg{fill:#fff}
+
+  .top-links{display:none;gap:2px;align-items:center}
+  .top-links a{padding:9px 13px;border-radius:999px;font-weight:600;font-size:15px;transition:background .2s,color .2s;white-space:nowrap}
+  .top-links a:hover{background:rgba(255,255,255,.18)}
+  header.scrolled .top-links a:hover{background:var(--red-soft);color:var(--red)}
+  @media (min-width:1180px){
+    .menu-btn{display:none}
+    .brand{position:static;transform:none}
+    .top-links{display:flex;position:absolute;left:50%;transform:translateX(-50%)}
+  }
 
   /* Menu em tela cheia */
   .menu{position:fixed;inset:0;z-index:90;background:linear-gradient(160deg,#1f1f24,#3a0a06 60%,var(--red));color:#fff;display:flex;flex-direction:column;justify-content:center;padding:90px 8vw 40px;clip-path:circle(0 at 46px 36px);transition:clip-path .8s var(--ease),visibility 0s linear .8s;visibility:hidden}
@@ -90,7 +105,7 @@
   .h-arrow::after{content:"";position:absolute;inset:-6px;border-radius:50%}
   .h-arrow svg{width:40%;height:40%;fill:none;stroke:currentColor;stroke-width:1.9}
   .h-arrow:focus-visible{outline-color:#fff}
-  .lights{position:absolute;left:0;right:0;top:70px;height:24px;z-index:4;pointer-events:none}
+  .lights{position:absolute;left:0;right:0;top:84px;height:24px;z-index:4;pointer-events:none}
   .lights::before{content:"";position:absolute;left:0;right:0;top:-14px;height:20px;border-bottom:2px solid rgba(0,0,0,.35);border-radius:0 0 50% 50%/0 0 100% 100%}
   .lights ul{list-style:none;display:flex;justify-content:space-around;position:absolute;left:0;right:0;top:2px}
   .lights li{width:9px;height:14px;border-radius:50%;background:var(--red);animation:blink 1.6s infinite ease-in-out}
@@ -120,7 +135,7 @@
   @media (max-width:640px){
     .nav{padding:0 14px}
     .brand span{font-size:22px}
-    .brand img{width:34px;height:34px}
+    .brand img{width:46px;height:46px}
     .nav-wa span{display:none}
     .nav-wa{padding:11px}
     .h-panel{bottom:max(10px,env(safe-area-inset-bottom));width:calc(100% - 20px);padding:12px 14px;border-radius:16px}
@@ -204,6 +219,9 @@
   .price strong{font-family:"Barlow Condensed";font-size:32px;font-weight:800;color:var(--red)}
   .price small{color:var(--muted);font-size:13px}
   .card .btn{width:100%}
+  .card-soon{border:2px dashed #c9c7c3;background:linear-gradient(#fff,#f7f6f4);box-shadow:none}
+  .soon-art{position:relative;aspect-ratio:4/4.3;display:grid;place-items:center;color:#c9c7c3;background:repeating-linear-gradient(-45deg,#f1f0ee 0 16px,#ebe9e6 16px 32px)}
+  .soon-art svg{width:62%}
   .catalog-cta{margin-top:34px;text-align:center}
 
   /* ===== Vantagens: cartões que empilham ===== */
@@ -217,6 +235,12 @@
   .stack-card .ic{font-size:34px}
   .stack-card figure{position:relative;overflow:hidden}
   .stack-card figure img{width:100%;height:100%;object-fit:cover}
+  .illu{display:grid;place-items:center;background:linear-gradient(135deg,#2a2a30,#121216);overflow:hidden}
+  .illu::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(-60deg,transparent 0 18px,rgba(255,255,255,.05) 18px 21px)}
+  .illu svg{position:relative;width:min(70%,300px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+  .illu .wm{position:absolute;right:18px;bottom:18px;width:64px;height:64px;border-radius:50%;opacity:.95;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  .illu-0{background:linear-gradient(135deg,#3a0a06,#121216)}
+  .stack-card.hl .illu{background:linear-gradient(135deg,#ffffff22,#00000055)}
   .stack-card.hl{background:linear-gradient(135deg,var(--red),#7d0b04);color:#fff;border-color:transparent}
   .stack-card.hl p{color:#fde2df}
   .stack-card.hl .num{color:#fff3c4}
@@ -287,6 +311,21 @@
   .open-badge.off{background:var(--red-soft);color:var(--red)}
   .map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:420px;background:#ddd}
   .map iframe{width:100%;height:100%;min-height:420px;border:0}
+  .map-live{position:relative;min-height:460px;background:#ddd}
+  .map-live iframe{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0}
+  .map-badge{position:absolute;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:auto auto 1fr;grid-template-rows:auto auto;gap:6px 12px;align-items:center;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-radius:16px;padding:12px;box-shadow:0 14px 30px rgba(0,0,0,.2)}
+  .mb-logo{width:58px;height:58px;border-radius:50%;grid-row:1 / 3}
+  .mb-moto{width:84px;height:58px;object-fit:cover;border-radius:10px;grid-row:1 / 3}
+  .mb-txt strong{font-family:"Barlow Condensed";font-style:italic;font-weight:900;text-transform:uppercase;font-size:22px;line-height:1;display:block}
+  .mb-txt small{color:var(--muted);font-size:13px}
+  .mb-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .mb-btns .btn{padding:8px 14px;font-size:13.5px}
+  .btn-waze{background:#33ccff;color:#06283a;box-shadow:0 6px 18px rgba(51,204,255,.35)}
+  .btn-waze:hover{background:#1fb8ec}
+  .ic-wa,.ic-ig,.ic-star{background:#fff !important;border:1px solid var(--line)}
+  .stars5{font-size:10.5px;letter-spacing:-1px;color:#fbbc04;line-height:1}
+  .stars-line{display:block;color:#fbbc04;font-size:18px;letter-spacing:2px;line-height:1.2}
+  @media (max-width:560px){ .mb-moto{display:none} .map-badge{grid-template-columns:auto 1fr} }
   .map-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#fff;padding:30px;background:linear-gradient(rgba(20,20,24,.55),rgba(120,10,5,.75)),url(img/titan-160-3.jpg) center/cover}
   .map-card .pin{font-size:46px}
   .map-card strong{font-family:"Barlow Condensed";font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(32px,4vw,46px);line-height:1}
@@ -366,6 +405,9 @@
       <svg viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 1.2h12M0 5h12M0 8.8h12"/></svg>
     </button>
     <a href="#" class="brand" aria-label="Vibe Motos, início"><img src="img/logo.jpg" alt=""><span><b>VIBE</b> MOTOS</span></a>
+    <nav class="top-links" aria-label="Seções do site">
+      <a href="#motos">Motos</a><a href="#vantagens">Vantagens</a><a href="#como-comprar">Como comprar</a><a href="#clientes">Clientes</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a>
+    </nav>
     <a class="nav-wa" data-msg="geral" href="#">
       <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.4 3.6z"/></svg>
       <span>Chamar no Whats</span>
@@ -466,12 +508,12 @@
       <div><span class="eyebrow">Por que a Vibe</span><h2 class="split">Compre com <span class="accent">confiança</span></h2></div>
     </div>
     <div class="stack" id="stack">
-      <article class="stack-card hl glow" style="--i:0"><div class="txt"><span class="num">01</span><span class="ic">🛡️</span><h3>3 meses de garantia</h3><p>Garantia pela própria loja em todas as motos. Comprou aqui, tem a gente do seu lado.</p></div><figure><img src="img/cliente-1.jpg" alt="Cliente da Vibe Motos" loading="lazy"></figure></article>
-      <article class="stack-card glow" style="--i:1"><div class="txt"><span class="num">02</span><span class="ic">📄</span><h3>Documentação em dia</h3><p>Motos prontas para transferir, sem dor de cabeça com papelada.</p></div><figure><img src="img/titan-160-2.jpg" alt="Titan 160 na loja" loading="lazy"></figure></article>
-      <article class="stack-card glow" style="--i:2"><div class="txt"><span class="num">03</span><span class="ic">🔧</span><h3>Moto revisada</h3><p>Cada moto passa por revisão antes de ir para o estoque.</p></div><figure><img src="img/xre-190-2.jpg" alt="XRE 190 revisada" loading="lazy"></figure></article>
-      <article class="stack-card glow" style="--i:3"><div class="txt"><span class="num">04</span><span class="ic">🔄</span><h3>Aceitamos sua moto</h3><p>Traga sua moto usada e use como entrada na próxima.</p></div><figure><img src="img/cliente-3.jpg" alt="Cliente com moto" loading="lazy"></figure></article>
-      <article class="stack-card glow" style="--i:4"><div class="txt"><span class="num">05</span><span class="ic">💳</span><h3>Facilidade no pagamento</h3><p>À vista, Pix, cartão em até 18x ou financiamento em até 48x.</p></div><figure><img src="img/start-160-2.jpg" alt="Start 160" loading="lazy"></figure></article>
-      <article class="stack-card glow" style="--i:5"><div class="txt"><span class="num">06</span><span class="ic">🎁</span><h3>Indicou, ganhou!</h3><p>Indique um amigo que comprar com a gente e ganhe. Pergunte no WhatsApp.</p></div><figure><img src="img/cliente-5.jpg" alt="Cliente satisfeito" loading="lazy"></figure></article>
+      <article class="stack-card hl glow" style="--i:0"><div class="txt"><span class="num">01</span><span class="ic">🛡️</span><h3>3 meses de garantia</h3><p>Garantia pela própria loja em todas as motos. Comprou aqui, tem a gente do seu lado.</p></div><figure class="illu illu-0" role="img" aria-label="Garantia"><img class="wm" src="img/logo.jpg" alt=""><svg viewBox="0 0 200 190"><path d="M100 28l54 22v42c0 40-24 68-54 80-30-12-54-40-54-80V50z" fill="#fff"/><path d="M100 44l40 16v32c0 30-17 52-40 62-23-10-40-32-40-62V60z" fill="var(--red)"/><text x="100" y="104" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="900" font-style="italic" font-size="42" fill="#fff">3</text><text x="100" y="126" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="14" fill="#fff">MESES</text></svg></figure></article>
+      <article class="stack-card glow" style="--i:1"><div class="txt"><span class="num">02</span><span class="ic">📄</span><h3>Documentação em dia</h3><p>Motos prontas para transferir, sem dor de cabeça com papelada.</p></div><figure class="illu illu-1" role="img" aria-label="Documentação"><img class="wm" src="img/logo.jpg" alt=""><svg viewBox="0 0 200 190"><rect x="56" y="30" width="88" height="116" rx="10" fill="#fff"/><path d="M72 58h56M72 74h56M72 90h40" stroke="#c9c7c3" stroke-width="7" stroke-linecap="round"/><circle cx="138" cy="132" r="28" fill="#25d366"/><path d="M124 132l10 10 18-20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></figure></article>
+      <article class="stack-card glow" style="--i:2"><div class="txt"><span class="num">03</span><span class="ic">🔧</span><h3>Moto revisada</h3><p>Cada moto passa por revisão antes de ir para o estoque.</p></div><figure class="illu illu-2" role="img" aria-label="Revisão"><img class="wm" src="img/logo.jpg" alt=""><svg viewBox="0 0 200 190"><circle cx="100" cy="92" r="46" fill="none" stroke="#fff" stroke-width="16" stroke-dasharray="18 10"/><circle cx="100" cy="92" r="30" fill="#fff"/><circle cx="100" cy="92" r="12" fill="var(--red)"/><path d="M128 120l30 30" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="160" cy="152" r="12" fill="none" stroke="#fff" stroke-width="7"/></svg></figure></article>
+      <article class="stack-card glow" style="--i:3"><div class="txt"><span class="num">04</span><span class="ic">🔄</span><h3>Aceitamos sua moto</h3><p>Traga sua moto usada e use como entrada na próxima.</p></div><figure class="illu illu-3" role="img" aria-label="Troca"><img class="wm" src="img/logo.jpg" alt=""><svg viewBox="0 0 200 190"><path d="M50 70h86l-18-18M150 112H64l18 18" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff"><circle cx="62" cy="152" r="14"/><circle cx="104" cy="152" r="14"/></g><path d="M62 152l14-20h20l8 20" stroke="#fff" stroke-width="6" fill="none"/></svg></figure></article>
+      <article class="stack-card glow" style="--i:4"><div class="txt"><span class="num">05</span><span class="ic">💳</span><h3>Facilidade no pagamento</h3><p>À vista, Pix, cartão em até 18x ou financiamento em até 48x.</p></div><figure class="illu illu-4" role="img" aria-label="Pagamento"><img class="wm" src="img/logo.jpg" alt=""><svg viewBox="0 0 200 190"><rect x="36" y="48" width="128" height="84" rx="12" fill="#fff"/><rect x="36" y="64" width="128" height="16" fill="#232328"/><rect x="50" y="96" width="30" height="20" rx="4" fill="var(--gold)"/><text x="150" y="122" text-anchor="end" font-family="Barlow Condensed,Impact,sans-serif" font-weight="900" font-style="italic" font-size="26" fill="var(--red)">48x</text></svg></figure></article>
+      <article class="stack-card glow" style="--i:5"><div class="txt"><span class="num">06</span><span class="ic">🎁</span><h3>Indicou, ganhou!</h3><p>Indique um amigo que comprar com a gente e ganhe. Pergunte no WhatsApp.</p></div><figure class="illu illu-5" role="img" aria-label="Indicação"><img class="wm" src="img/logo.jpg" alt=""><svg viewBox="0 0 200 190"><rect x="48" y="78" width="104" height="72" rx="8" fill="#fff"/><rect x="40" y="60" width="120" height="26" rx="6" fill="#fff"/><rect x="92" y="60" width="16" height="90" fill="var(--red)"/><path d="M100 60c-10-22-36-22-34-6 2 10 24 8 34 6zm0 0c10-22 36-22 34-6-2 10-24 8-34 6z" fill="var(--red)"/><text x="100" y="178" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="900" font-style="italic" font-size="22" fill="#fff">INDICOU, GANHOU!</text></svg></figure></article>
     </div>
   </div>
 </section>
@@ -513,7 +555,7 @@
       </div>
       <div>
         <span class="eyebrow">Avaliações no Google</span>
-        <h3>Comprou na <span class="accent">Vibe Motos?</span></h3>
+        <span class="stars-line" style="font-size:24px;margin-bottom:6px" aria-label="5 estrelas">★★★★★</span><h3>Comprou na <span class="accent">Vibe Motos?</span></h3>
         <p>Conta pra gente como foi! Sua avaliação no Google leva menos de 1 minuto e ajuda muito outros motociclistas a comprarem com confiança. 🙏</p>
       </div>
       <div class="actions">
@@ -532,24 +574,33 @@
     </div>
     <div class="contact">
       <div class="contact-box glow reveal">
-        <div class="ci"><div class="ic">📍</div><div><small>Endereço</small><strong>Av. Contorno Norte, 1041<br>Timbó • Maracanaú/CE • 61900-320</strong></div></div>
+        <div class="ci"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#ea4335"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg></div><div><small>Endereço</small><strong>Av. Contorno Norte, 1041<br>Timbó • Maracanaú/CE • 61900-320</strong></div></div>
         <div class="ci"><div class="ic">🕗</div><div style="flex:1"><small>Horário de atendimento <span class="open-badge" id="open-badge"></span></small>
           <table class="hours" id="hours">
             <tr data-d="1,2,3,4,5"><td>Segunda a sexta</td><td>08:00 – 18:00</td></tr>
             <tr data-d="6"><td>Sábado</td><td>08:00 – 14:00</td></tr>
             <tr data-d="0"><td>Domingo</td><td>Fechado</td></tr>
           </table></div></div>
-        <div class="ci"><div class="ic">📲</div><div><small>WhatsApp</small><strong>(85) 9 8435-9230</strong></div></div>
-        <div class="ci"><div class="ic">📸</div><div><small>Instagram</small><strong><a href="https://www.instagram.com/vibemotosce/" target="_blank" rel="noopener">@vibemotosce</a></strong></div></div>
-        <div class="ci"><div class="ic">⭐</div><div><small>Avaliações</small><strong><a class="js-review-write" href="#" target="_blank" rel="noopener">Avalie a loja no Google</a></strong></div></div>
+        <div class="ci"><div class="ic ic-wa"><svg viewBox="0 0 24 24" width="24" height="24" fill="#25d366"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.4 3.6z"/></svg></div><div><small>WhatsApp</small><strong><a data-msg="geral" href="#">(85) 9 8435-9230</a></strong></div></div>
+        <div class="ci"><div class="ic ic-ig"><svg viewBox="0 0 24 24" width="24" height="24"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igg)"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg></div><div><small>Instagram</small><strong><a href="https://www.instagram.com/vibemotosce/" target="_blank" rel="noopener">@vibemotosce</a></strong></div></div>
+        <div class="ci"><div class="ic ic-star"><span class="stars5" aria-label="5 estrelas">★★★★★</span></div><div><small>Avaliações</small><strong><a class="js-review-write" href="#" target="_blank" rel="noopener">Avalie a loja no Google</a></strong><span class="stars-line" aria-hidden="true">★★★★★</span></div></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
           <a class="btn btn-wa" data-msg="geral" href="#">Chamar no WhatsApp</a>
           <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Vibe+Motos,+Av.+Contorno+Norte,+1041,+Timb%C3%B3,+Maracana%C3%BA+-+CE,+61900-320" target="_blank" rel="noopener">Como chegar</a>
         </div>
       </div>
-      <a class="map map-card reveal" href="https://www.google.com/maps/search/?api=1&query=Vibe+Motos,+Av.+Contorno+Norte,+1041,+Timb%C3%B3,+Maracana%C3%BA+-+CE,+61900-320" target="_blank" rel="noopener">
-        <span class="pin">📍</span><strong>Ver no Google Maps</strong><small>Av. Contorno Norte, 1041 • Timbó • Maracanaú/CE</small><span class="btn btn-red">Abrir rota</span>
-      </a>
+      <div class="map map-live reveal">
+        <iframe src="https://maps.google.com/maps?q=Vibe+Motos,+Av.+Contorno+Norte,+1041,+Timb%C3%B3,+Maracana%C3%BA+-+CE,+61900-320&amp;z=16&amp;output=embed" title="Mapa: Vibe Motos em Maracanaú" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-badge">
+          <img class="mb-logo" src="img/logo.jpg" alt="Vibe Motos">
+          <img class="mb-moto" src="img/titan-160-1.jpg" alt="">
+          <div class="mb-txt"><strong>Vibe Motos</strong><small>Av. Contorno Norte, 1041 • Timbó • Maracanaú/CE</small></div>
+          <div class="mb-btns">
+            <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&amp;query=Vibe+Motos,+Av.+Contorno+Norte,+1041,+Timb%C3%B3,+Maracana%C3%BA+-+CE,+61900-320" target="_blank" rel="noopener">Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?q=Av.%20Contorno%20Norte%2C%201041%2C%20Timb%C3%B3%2C%20Maracana%C3%BA%20-%20CE&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -557,7 +608,7 @@
 <section class="cta-sec">
   <div class="wrap">
     <div class="cta reveal">
-      <div><h2 id="cta-title">🎄 Bora fechar o ano de moto nova?</h2><p id="cta-text">Chama no WhatsApp, faça sua simulação e garanta sua moto ainda neste Natal.</p></div>
+      <div><h2 id="cta-title">🎄 Venha passar o Natal e o Ano Novo de moto nova!</h2><p id="cta-text">Aqui você encontra taxas e condições especiais, motos revisadas com documentação em dia e 3 meses de garantia pela loja. Chama no WhatsApp e garanta a sua ainda este ano!</p></div>
       <a class="btn" data-msg="simulacao" href="#">📲 Fazer simulação</a>
     </div>
   </div>
@@ -593,8 +644,8 @@
 const NATAL = true;
 const WHATSAPP = "5585984359230";
 const CATALOGO = "https://wa.me/c/558584359230";
-const GOOGLE_AVALIAR = "https://www.google.com/search?q=vibe+motos+avalia%C3%A7%C3%A3o#lrd=0x7c75375e38c921d:0x86b25e188c4e40a2,3,,,,";
-const GOOGLE_VER     = "https://www.google.com/search?q=vibe+motos+avalia%C3%A7%C3%A3o#lrd=0x7c75375e38c921d:0x86b25e188c4e40a2,1,,,,";
+const GOOGLE_AVALIAR = "https://www.google.com/search?q=vibe+motos&rlz=1C1GCEU_pt-BRBR1216BR1216&oq=vi&gs_lcrp=EgZjaHJvbWUqDggAEEUYOxhDGIAEGIoFMg4IABBFGDsYQxiABBiKBTITCAEQLhiDARjHARixAxjRAxiABDIGCAIQRRg5MgwIAxAAGEMYgAQYigUyDAgEEAAYQxiABBiKBTIGCAUQRRg8MgYIBhBFGDwyBggHEEUYPNIBCDEwMTVqMGo0qAIAsAIB&sourceid=chrome&source=chrome.ob&ie=UTF-8#sv=CAESzQEKuQEStgEKd0FERGJXZVl5clZ0Rl8zX1NacUhsZGlkZV9ORFgzY0pXNkNuR2s2SmdSV29ORUhxUEE1c0JSZ092Z3JOZXJHNzcwWS1JTXB0UWJ3SVBBZnFKa25veTlWZ0JEOUVBUFhNeUctRm9tS3BWVmtCMFFZOEYyQVdwM0M4Ehc2RlVoYThUbUh0eWMxc1FQb1A2S3FBZxoiQUhOMEU3RVUxbFdtUkg1UGllRWhBell4Z3NpWFlXVDNJdxIEODA1MRoBMyoAMAA4AUAAGAAgvLOwuAFKAhAB";
+const GOOGLE_VER     = GOOGLE_AVALIAR;
 
 const MENSAGENS = {
   geral:
@@ -618,6 +669,13 @@ Vim pelo site e quero fazer uma simulação.
 💳 Prefiro: ( ) Financiamento 48x  ( ) Cartão 18x  ( ) Pix
 
 Aguardo o retorno!`,
+  aviso:
+`Olá, Vibe Motos! 👋🔔
+Vim pelo site e quero ser avisado quando chegar a moto que procuro.
+
+🏍️ Modelo:
+📅 Ano (a partir de):
+💰 Até quanto quero investir:`,
   moto: (titulo, cor, preco) =>
 `Olá, Vibe Motos! 👋🏍️
 Vi no site a *${titulo} ${cor}*${preco ? ` por *${preco}*` : ""} e tenho interesse!
@@ -646,6 +704,8 @@ const MOTOS = [
     fotos:["start-160-1.jpg","start-160-2.jpg","start-160-3.jpg"],
     itens:["Documentação em dia","Pronta p/ transferir","Moto revisada","3 meses de garantia"] },
 ];
+/* QUADRADOS "EM BREVE": aparecem depois das motos. Ao incluir uma moto na lista MOTOS, diminua este número. */
+const VAGAS_EM_BREVE = 3;
 const CLIENTES = ["cliente-1.jpg","cliente-2.jpg","cliente-3.jpg","cliente-4.jpg","cliente-5.jpg","cliente-6.jpg","cliente-7.jpg","cliente-8.jpg"];
 /* ========================================================== */
 
@@ -721,20 +781,20 @@ const Hero = (function(){
 
   function layout(){
     W = hero.clientWidth; H = hero.clientHeight;
-    const panelTop = panel.offsetTop, navB = 76;
+    const panelTop = panel.offsetTop, navB = 104;
     const tall = W / H < 1.2;
     if (!tall) {
       const band = panelTop - 18 - navB;
-      const u = Math.min(W / 1440, band / 545);
-      const ox = W / 2 - 720 * u, top0 = navB + (band - 520 * u) / 2;
+      const u = Math.min(W / 1440, band / 600);
+      const ox = W / 2 - 720 * u, top0 = navB + (band - 580 * u) / 2;
       const Y = y => top0 + (y - 130) * u;
-      L = { u, wordX: ox + 22.5*u, wordW: 1357*u, wordTop: Y(130), cap: 190*u, cardW: 600*u, cardH: 400*u,
-            cx: ox + 710*u, cy: Y(450), step: 700*u, rise: 70*u, blur: 5*u, d: Math.max(40, 50*u) };
+      L = { u, wordX: ox + 22.5*u, wordW: 1357*u, wordTop: Y(130), cap: 190*u, cardW: 570*u, cardH: 380*u,
+            cx: ox + 710*u, cy: Y(505), step: 700*u, rise: 70*u, blur: 5*u, d: Math.max(40, 50*u) };
       L.ax1 = ox + 229*u; L.ax2 = ox + 1191*u; L.ay = L.cy;
     } else {
       const d = H >= 720 ? 46 : 40, band = panelTop - 12 - navB;
       const wordW0 = W - 44, cap0 = 190 * wordW0 / 1357;
-      const cardW0 = Math.min(W * .86, 600), cardH0 = cardW0 / 1.3, overlap = .4 * cap0, gap = 16 + d;
+      const cardW0 = Math.min(W * .86, 600), cardH0 = cardW0 / 1.3, overlap = .1 * cap0, gap = 16 + d;
       const need = cap0 - overlap + cardH0, k = Math.min(1, (band - gap - 10) / need);
       const top = navB + (band - need * k - gap) / 2;
       L = { wordW: wordW0*k, cap: cap0*k, wordX: (W - wordW0*k) / 2, wordTop: top, cardW: cardW0*k, cardH: cardH0*k, cx: W / 2, rise: 22*k, blur: 3, d };
@@ -1003,6 +1063,20 @@ MOTOS.forEach((m, mi) => {
   }
   grid.appendChild(card);
 });
+for (let v = 0; v < VAGAS_EM_BREVE; v++) {
+  const soon = document.createElement("article");
+  soon.className = "card card-soon reveal";
+  soon.innerHTML = `
+    <div class="soon-art"><svg viewBox="0 0 200 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7"><circle cx="45" cy="88" r="22"/><circle cx="157" cy="88" r="22"/></g><path fill="currentColor" d="M58 70l22-22h34l10-10h24l-6 10h-12l18 30-10 6-16-24H112l-12 26H74l12-22H70l-6 10z"/><rect x="84" y="62" width="26" height="18" rx="4" fill="currentColor"/></svg>
+      <span class="status" style="background:#232328">Em breve</span></div>
+    <div class="card-body">
+      <h3>Nova moto chegando</h3>
+      <p style="color:var(--muted)">Nosso estoque gira rápido. Diga qual moto você procura e avisamos assim que ela chegar.</p>
+      <div class="price"><strong style="color:#232328">Em breve</strong><small>vaga no estoque</small></div>
+      <a class="btn btn-ghost" target="_blank" rel="noopener" href="${wa(MENSAGENS.aviso)}">🔔 Me avise no WhatsApp</a>
+    </div>`;
+  grid.appendChild(soon);
+}
 
 /* luz que segue o mouse */
 if (canHover) addEventListener("pointermove", e => {
