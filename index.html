@@ -222,7 +222,32 @@
   .card-soon{border:2px dashed #c9c7c3;background:linear-gradient(#fff,#f7f6f4);box-shadow:none}
   .soon-art{position:relative;aspect-ratio:4/4.3;display:grid;place-items:center;color:#c9c7c3;background:repeating-linear-gradient(-45deg,#f1f0ee 0 16px,#ebe9e6 16px 32px)}
   .soon-art svg{width:62%}
-  .catalog-cta{margin-top:34px;text-align:center}
+  .catalog-cta{margin-top:44px}
+  .cat-card{position:relative;display:flex;align-items:center;gap:24px;padding:26px 30px;border-radius:26px;background:linear-gradient(115deg,#141417 0%,#2b1210 55%,#8f0c04 100%);color:#fff;overflow:hidden;isolation:isolate;box-shadow:0 20px 44px rgba(125,11,4,.28);transition:transform .25s var(--ease),box-shadow .25s}
+  .cat-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-100%);animation:shine 4s ease-in-out infinite}
+  .cat-card::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,80,60,.35),transparent 70%);z-index:-1}
+  .cat-card:hover{transform:translateY(-4px);box-shadow:0 26px 54px rgba(125,11,4,.38)}
+  .cat-ico{flex:none;width:72px;height:72px;border-radius:22px;background:var(--green);display:grid;place-items:center;animation:pulse 2.4s infinite}
+  .cat-ico svg{width:40px;height:40px;fill:#fff}
+  .cat-txt{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .cat-txt small{font-size:12.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ffb3aa}
+  .cat-txt b{font-family:"Barlow Condensed";font-weight:900;font-style:italic;font-size:clamp(28px,3.4vw,42px);line-height:1;text-transform:uppercase}
+  .cat-txt b em{font-style:inherit;color:var(--green)}
+  .cat-txt span{font-size:15.5px;color:#eadad7}
+  .cat-go{flex:none;display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#fff;font-weight:800;font-size:17px;padding:16px 26px;border-radius:999px;box-shadow:0 10px 26px rgba(37,211,102,.4)}
+  .cat-go svg{width:20px;height:20px;transition:transform .2s}
+  .cat-card:hover .cat-go svg{transform:translateX(5px)}
+  @keyframes shine{0%,50%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+  /* ===== Vídeos ===== */
+  .videos{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:720px;margin:0 auto}
+  .vbox{position:relative;border-radius:20px;overflow:hidden;background:#000;border:4px solid #fff;box-shadow:0 14px 34px rgba(0,0,0,.14);transition:border-color .2s,box-shadow .2s}
+  .vbox video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;cursor:pointer}
+  .vbox.sound{border-color:var(--red);box-shadow:0 14px 36px rgba(215,20,10,.35)}
+  .v-btn{position:absolute;bottom:12px;right:12px;z-index:2;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.65);color:#fff;font:700 13px "Barlow",sans-serif;padding:9px 13px;border:0;border-radius:999px;cursor:pointer;backdrop-filter:blur(4px);transition:background .2s,transform .15s}
+  .v-btn:hover{transform:scale(1.05)}
+  .vbox.sound .v-btn{background:var(--red)}
+  .v-play{position:absolute;inset:0;display:none;place-items:center;font-size:54px;color:#fff;background:rgba(0,0,0,.3);pointer-events:none}
+  .vbox.paused .v-play{display:grid}
 
   /* ===== Vantagens: cartões que empilham ===== */
   .stack-sec{background:linear-gradient(var(--bg),var(--bg2) 12%,var(--bg2) 88%,var(--bg))}
@@ -283,16 +308,6 @@
   .reviews p{color:var(--muted);margin-top:8px;max-width:520px}
   .reviews .actions{display:flex;flex-direction:column;gap:10px}
 
-  /* ===== Vídeos ===== */
-  .videos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .vbox{position:relative;border-radius:16px;overflow:hidden;background:#000;border:4px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.12)}
-  .vbox video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;cursor:pointer}
-  .vbox.sound{border-color:var(--red);box-shadow:0 10px 30px rgba(215,20,10,.35)}
-  .v-btn{position:absolute;bottom:12px;right:12px;z-index:2;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.65);color:#fff;font:700 13px "Barlow",sans-serif;padding:9px 13px;border-radius:999px;backdrop-filter:blur(4px);transition:background .2s,transform .15s}
-  .v-btn:hover{transform:scale(1.05)}
-  .vbox.sound .v-btn{background:var(--red)}
-  .v-play{position:absolute;inset:0;display:none;place-items:center;font-size:54px;color:#fff;background:rgba(0,0,0,.3);pointer-events:none}
-  .vbox.paused .v-play{display:grid}
 
   /* ===== Contato ===== */
   .contact-sec{background:linear-gradient(var(--bg),var(--bg2) 15%)}
@@ -386,6 +401,13 @@
     .stack-card h3{font-size:32px}
     .stack-card p{font-size:15px}
     .stack-card figure img.wm2{top:8px;right:10px;bottom:auto;width:78px}
+    .cat-card{flex-wrap:wrap;gap:16px;padding:24px 22px}
+    .cat-ico{width:58px;height:58px;border-radius:18px}
+    .cat-ico svg{width:32px;height:32px}
+    .cat-txt{flex:1 1 60%}
+    .cat-go{width:100%;justify-content:center}
+    .videos{gap:12px}
+    .v-btn{font-size:11.5px;padding:7px 10px;bottom:8px;right:8px}
     .tl{padding-left:56px}
     .tl-dot{left:-56px;width:42px;height:42px;font-size:17px}
     .tl-line{left:20px}
@@ -500,7 +522,25 @@
     </div>
     <div class="grid" id="grid"></div>
     <div class="catalog-cta reveal">
-      <a class="btn btn-ghost" id="catalogo" href="#" target="_blank" rel="noopener">📒 Ver catálogo completo no WhatsApp</a>
+      <a class="cat-card" id="catalogo" href="#" target="_blank" rel="noopener">
+        <span class="cat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.4 3.6z"/></svg></span>
+        <span class="cat-txt"><small>Estoque completo</small><b>Catálogo completo <em>no WhatsApp</em></b><span>Todas as motos com fotos e detalhes, direto no seu celular.</span></span>
+        <span class="cat-go">Abrir catálogo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Vídeos -->
+<section id="videos" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Veja de perto</span><h2 class="split">Vídeos da <span class="accent">loja</span></h2></div>
+      <p class="reveal">Toque em "Ativar som" para ouvir. Mais vídeos no nosso Instagram <a class="accent" href="https://www.instagram.com/vibemotosce/" target="_blank" rel="noopener">@vibemotosce</a>.</p>
+    </div>
+    <div class="videos" id="videos-grid">
+      <div class="vbox reveal"><video src="videos/loja-1.mp4" muted loop playsinline autoplay preload="metadata"></video></div>
+      <div class="vbox reveal"><video src="videos/loja-2.mp4" muted loop playsinline autoplay preload="metadata"></video></div>
     </div>
   </div>
 </section>
